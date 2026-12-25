@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- The closed box. Whatever runs here cannot send web requests, read storage, or reach the site around it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Preview</title>
+</head>
+<body>
+<script>
+(() => {
+  // Only run inside a sandbox. There the origin is the text "null", so there is no saved key to read.
+  // Without this line, another website could open this page in its own frame, send it code,
+  // and that code would run with the same rights as the real site.
+  if (self.origin !== 'null' || parent === self) return;
+
+  const tell = (message) => parent.postMessage(message, '*'); // carries no secrets, so any parent may read it
+  // Chrome adds the name of the function that wrote the page. That says nothing about the app.
+  const short = (value) => String(value?.message ?? value).replace("Failed to execute 'write' on 'Document': ", '').slice(0, 600);
+
+  function watch() {
+    const report = (message, line = 0) => tell({ type: 'warsha:error', message: short(message), line });
+    addEventListener('error', (event) => report(event.message || event.error, event.lineno));
+    addEventListener('unhandledrejection', (event) => report(event.reason));
+    const log = console.error.bind(console);
+    console.error = (...parts) => {
+      log(...parts);
+      report(parts.map(short).join(' '));
+    };
+    addEventListener('load', () => tell({ type: 'warsha:shown' }), { once: true });
+  }
+
+  addEventListener('message', function show(event) {
+    if (event.source !== parent || event.data?.type !== 'warsha:show') return;
+    removeEventListener('message', show);
+    // The policy above does not cover direct calls between browsers, so the tools for them are taken away.
+    // This is a second lock and not a perfect one. It matters little: there is no key in this box to steal.
+    for (const name of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCDataChannel', 'WebTransport']) delete window[name];
+    document.open(); // this also removes every listener of the old page, so the reports start after it
+    watch();
+    document.write(String(event.data.html));
+    document.close();
+  });
+  addEventListener('load', () => tell({ type: 'warsha:ready' }), { once: true });
+})();
+</script>
+</body>
+</html>

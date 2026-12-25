@@ -1,0 +1,203 @@
+/* The gallery of apps, and the page of one app. */
+
+.apps-place {
+  padding-bottom: clamp(48px, 8vw, 104px);
+}
+
+.apps-filters {
+  display: grid;
+  gap: 12px;
+  padding-block: 16px;
+  border-block: 4px solid var(--w-ink);
+}
+
+.apps-filters fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 98px;
+  border: 0;
+}
+
+/* A legend ignores flex, so it is placed by hand at the start of the row. */
+.apps-filters legend {
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline-start: 0;
+  padding: 0;
+  font-weight: 700;
+}
+
+.apps-filters label {
+  position: relative;
+  cursor: pointer;
+}
+
+.apps-filters input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.apps-filters label span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 2px solid var(--w-line);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.apps-filters label:hover span {
+  border-color: var(--w-line-strong);
+}
+
+.apps-filters :checked + span {
+  border-color: var(--w-on-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  --d-mark: #ffffff;
+  --d-cut: var(--w-marker);
+}
+
+.apps-filters :focus-visible + span {
+  outline: 3px solid var(--w-marker);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--w-ink);
+}
+
+.apps-count {
+  margin: 14px 0 28px;
+  color: var(--w-ink-soft);
+}
+
+/* ----------------------------------------------------------------- one app */
+
+.apps-back {
+  padding-top: 18px;
+}
+
+.apps-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.apps-one {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px clamp(28px, 5vw, 72px);
+  padding-block: 8px clamp(36px, 6vw, 72px);
+}
+
+.apps-one .s-lead {
+  margin-bottom: 24px;
+}
+
+.apps-level {
+  margin: 0;
+  color: var(--w-ink-soft);
+  font-weight: 600;
+}
+
+.apps-one-stand .s-shelf-stand {
+  margin-bottom: 14px;
+  padding-inline: clamp(16px, 5vw, 56px);
+}
+
+.apps-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 36px clamp(28px, 5vw, 72px);
+  padding-block: 32px;
+  border-top: 4px solid var(--w-ink);
+}
+
+.apps-teaches {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apps-teaches li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+}
+
+.apps-teaches .s-icon {
+  margin-top: 5px;
+  color: var(--w-good);
+}
+
+.apps-fields {
+  margin: 0;
+}
+
+.apps-fields div {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--w-line-strong);
+}
+
+.apps-fields div:first-child {
+  padding-top: 0;
+}
+
+.apps-fields dt {
+  font-weight: 700;
+}
+
+.apps-fields dd {
+  margin: 0;
+  color: var(--w-ink-soft);
+}
+
+.apps-origin {
+  margin-block: 16px 28px;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 14px;
+}
+
+.apps-origin p {
+  max-width: 64ch;
+}
+
+@media (max-width: 760px) {
+  .apps-one,
+  .apps-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apps-one-stand {
+    order: -1;
+  }
+  .apps-filters fieldset {
+    padding-inline-start: 0;
+  }
+  .apps-filters legend {
+    position: static;
+    margin-bottom: 4px;
+  }
+  .apps-filters .s-icon {
+    display: none;
+  }
+  .apps-filters label span {
+    padding-inline: 10px;
+    font-size: 0.95rem;
+  }
+}

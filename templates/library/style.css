@@ -1,0 +1,653 @@
+/* Book text has its own typeface, so that it never looks like the app or the helper. */
+:root {
+  --lib-print: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+}
+
+[lang='ar'] {
+  --lib-print: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+}
+
+.lib-app {
+  max-width: 1120px;
+}
+
+/* The shelf. Each place carries its own piece of the board, and together they make a row. */
+.lib-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 28px 0;
+  margin-bottom: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.lib-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.lib-stand {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 6px 8px 0;
+  border-bottom: 10px solid var(--w-accent);
+  box-shadow: 0 2px 0 var(--w-ink);
+}
+
+.lib-book {
+  position: relative;
+  display: block;
+  width: 136px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.lib-book:hover {
+  transform: translateY(-6px);
+}
+
+.lib-cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 150 / 210;
+  border: 2px solid var(--w-ink);
+  border-radius: 4px 8px 8px 4px;
+  background: var(--cloth);
+  color: var(--ink);
+}
+
+.lib-cover[dir='rtl'] {
+  border-radius: 8px 4px 4px 8px;
+}
+
+.lib-cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--trim);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.lib-cover .lib-spine {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.lib-cover .lib-solid {
+  fill: var(--trim);
+}
+
+.lib-cover-title {
+  position: absolute;
+  inset-block: 9% 50%;
+  inset-inline: 20% 11%;
+  display: grid;
+  align-content: center;
+  overflow: hidden;
+  font-family: var(--lib-print);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.lib-ribbon {
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-end: 14px;
+  width: 16px;
+  fill: var(--w-marker);
+  stroke: #14241f;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.lib-book .lib-ribbon {
+  inset-inline-end: 4px;
+  width: 11px;
+}
+
+.lib-empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  width: 136px;
+  aspect-ratio: 150 / 210;
+  border: 2px dashed var(--w-line-strong);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lib-empty svg {
+  width: 36px;
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.lib-empty:hover {
+  border-color: var(--w-ink);
+  background: var(--w-sunken);
+}
+
+/* The real file input is hidden, so its label shows the focus. */
+#file:focus-visible + .lib-empty {
+  outline: 3px solid var(--w-marker);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--w-ink);
+}
+
+.lib-label,
+.lib-origin {
+  margin: 0;
+  padding-inline: 8px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.lib-label strong {
+  display: block;
+}
+
+.lib-origin {
+  color: var(--w-ink-soft);
+  font-size: 0.87rem;
+}
+
+/* The reader. */
+.lib-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--w-accent);
+}
+
+.lib-title {
+  flex: 1 1 200px;
+  margin: 0;
+  font-family: var(--lib-print);
+  font-size: 1.6rem;
+}
+
+.lib-title:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.lib-look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lib-small {
+  min-width: 48px;
+  padding-inline: 8px;
+}
+
+.lib-papers {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lib-paper {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 58px;
+  min-height: 46px;
+  padding-inline: 10px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: var(--w-radius);
+  background: var(--sheet);
+  color: var(--print);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The radio button is invisible but fills the whole swatch, so every press lands on it. */
+.lib-paper input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lib-paper:has(input:checked) {
+  border-color: var(--w-ink);
+  box-shadow: inset 0 -5px 0 var(--w-marker);
+}
+
+.lib-paper:has(input:focus-visible) {
+  outline: 3px solid var(--w-marker);
+  outline-offset: 2px;
+}
+
+[data-paper='day'] {
+  --sheet: #fffefa;
+  --print: #1c1b19;
+  --faint: #5d5a53;
+  --found: #ffcb2e;
+  --found-print: #14241f;
+  --saved: #b98500;
+}
+
+[data-paper='sepia'] {
+  --sheet: #f2e4c9;
+  --print: #35281a;
+  --faint: #685540;
+  --found: #ffcb2e;
+  --found-print: #14241f;
+  --saved: #97660a;
+}
+
+[data-paper='night'] {
+  --sheet: #15191a;
+  --print: #cdd3cf;
+  --faint: #98a39d;
+  --found: #ffcb2e;
+  --found-print: #14241f;
+  --saved: #d9ab2b;
+}
+
+.lib-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.lib-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+@media (min-width: 980px) {
+  .lib-desk {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+
+/* The sheet, with the edges of the pages under it. */
+.lib-page {
+  position: relative;
+  padding: 18px clamp(18px, 5vw, 52px) 26px;
+  border: 2px solid var(--w-ink);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--print);
+  box-shadow: 0 4px 0 -1px var(--w-line), 0 6px 0 -1px var(--w-line-strong), 0 10px 0 -2px var(--w-line), 0 12px 0 -2px var(--w-line-strong);
+}
+
+.lib-chapter {
+  margin: 0 0 14px;
+  padding-inline-end: 34px;
+  color: var(--faint);
+  font-family: var(--lib-print);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.lib-frame {
+  height: clamp(300px, 100vh - 330px, 620px);
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+
+.lib-columns {
+  height: 100%;
+  column-fill: auto;
+  font-family: var(--lib-print);
+  font-size: var(--size);
+  line-height: 1.75;
+  transition: transform 0.22s ease;
+}
+
+[lang='ar'] .lib-columns {
+  line-height: 1.95;
+}
+
+.lib-columns p {
+  margin: 0;
+  orphans: 1;
+  widows: 1;
+}
+
+.lib-columns p + p {
+  text-indent: 1.6em;
+}
+
+.lib-columns mark {
+  background: none;
+  color: inherit;
+}
+
+.lib-columns .lib-saved {
+  text-decoration: underline;
+  text-decoration-color: var(--saved);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+.lib-found,
+.lib-columns .lib-found {
+  background: #ffcb2e;
+  color: #14241f;
+}
+
+.lib-turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.lib-where {
+  margin: 0;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.lib-foot {
+  margin-top: 28px;
+}
+
+.lib-arrow {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[dir='ltr'] > .w-btn > .lib-arrow-back,
+[dir='rtl'] > .w-btn > .lib-arrow:not(.lib-arrow-back) {
+  transform: scaleX(-1);
+}
+
+.lib-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--w-line);
+}
+
+.lib-bar-part {
+  display: block;
+  height: 100%;
+  background: var(--w-ink);
+}
+
+.lib-picked {
+  padding: 12px 16px;
+  border: 1px solid var(--w-line);
+  border-inline-start: 6px solid var(--w-marker);
+  border-radius: var(--w-radius);
+  background: var(--w-surface);
+}
+
+.lib-picked p {
+  margin-bottom: 8px;
+}
+
+.lib-picked q {
+  font-family: var(--lib-print);
+}
+
+/* The tools. */
+.lib-side {
+  min-width: 0;
+}
+
+.lib-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.lib-tab {
+  flex: 1;
+  min-height: 46px;
+  padding: 6px 8px;
+  border: 1px solid var(--w-line-strong);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: var(--w-sunken);
+  color: var(--w-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.lib-tab[aria-selected='true'] {
+  background: var(--w-surface);
+  font-weight: 700;
+}
+
+.lib-panel {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--w-line-strong);
+  border-radius: 0 0 14px 14px;
+  background: var(--w-surface);
+}
+
+.lib-panel > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.lib-line {
+  display: flex;
+  gap: 8px;
+}
+
+.lib-line .w-input {
+  min-width: 0;
+}
+
+.lib-line .w-btn {
+  flex: none;
+  padding-inline: 16px;
+}
+
+/* What the helper writes: a dashed note in the typeface of the app, never like a page of the book. */
+.lib-ai-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.lib-pencil {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  fill: var(--w-marker);
+  stroke: var(--w-ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.lib-answer:empty {
+  display: none;
+}
+
+.lib-answer {
+  padding: 14px 16px;
+  border: 2px dashed var(--w-line-strong);
+  border-radius: var(--w-radius);
+  background: var(--w-sunken);
+}
+
+.lib-answer h3 {
+  font-size: 1rem;
+}
+
+.lib-answer-words > :last-child {
+  margin-bottom: 0;
+}
+
+.lib-answer .lib-proof {
+  margin-bottom: 4px;
+  font-size: 0.93rem;
+}
+
+.lib-answer blockquote,
+.lib-quotes blockquote {
+  margin: 0 0 12px;
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--w-marker);
+  font-family: var(--lib-print);
+  font-size: 1.12rem;
+  white-space: pre-line;
+}
+
+.lib-not-found {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.lib-results,
+.lib-quotes,
+.lib-pick ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lib-results {
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.lib-result,
+.lib-sentence {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--w-line);
+  border-radius: var(--w-radius);
+  background: none;
+  color: inherit;
+  font-family: var(--lib-print);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lib-result:hover,
+.lib-sentence:hover {
+  background: var(--w-sunken);
+}
+
+.lib-result-chapter {
+  display: block;
+  color: var(--w-ink-soft);
+  font-family: var(--w-font);
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.lib-pick summary {
+  min-height: 44px;
+  padding-block: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lib-quotes {
+  gap: 0;
+}
+
+.lib-quotes li {
+  padding-block: 14px;
+  border-top: 1px solid var(--w-line);
+}
+
+.lib-quotes blockquote,
+.lib-quotes .w-note {
+  margin-bottom: 8px;
+}
+
+.lib-all-quotes {
+  margin-top: 28px;
+}
+
+@media (max-width: 560px) {
+  .lib-shelf {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lib-look {
+    flex: 1 1 100%;
+  }
+
+  .lib-papers {
+    flex: 1;
+  }
+
+  .lib-paper {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+
+  .lib-title {
+    font-size: 1.35rem;
+  }
+
+  .lib-turn {
+    gap: 6px;
+  }
+
+  .lib-turn .w-btn {
+    gap: 2px;
+    padding-inline: 8px;
+  }
+
+  .lib-where {
+    font-size: 0.93rem;
+  }
+}

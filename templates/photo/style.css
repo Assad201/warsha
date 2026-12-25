@@ -1,0 +1,261 @@
+.photo-app {
+  max-width: 1040px;
+}
+
+.photo-privacy {
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--w-marker);
+  max-width: 70ch;
+}
+
+/* The empty state looks like the inside of a viewfinder. */
+.photo-drop {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 44px 20px;
+  border: 2px dashed var(--w-line-strong);
+  border-radius: 14px;
+  background: var(--w-surface);
+  text-align: center;
+}
+
+.photo-drop .w-row {
+  justify-content: center;
+}
+
+.photo-over {
+  border-style: solid;
+  border-color: var(--w-accent);
+  background: var(--w-sunken);
+}
+
+.photo-drop-text {
+  max-width: 36ch;
+  margin: 0;
+}
+
+.photo-finder {
+  width: 150px;
+}
+
+.photo-line {
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 3;
+}
+
+.photo-hill {
+  fill: var(--w-ink);
+}
+
+.photo-sun {
+  fill: var(--w-marker);
+  stroke: var(--w-ink);
+  stroke-width: 2;
+}
+
+.photo-over .photo-line {
+  stroke: var(--w-accent);
+}
+
+.photo-desk {
+  display: grid;
+  gap: 28px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 860px) {
+  .photo-desk {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+
+  .photo-side {
+    position: sticky;
+    top: 20px;
+  }
+}
+
+/* A printed photo held by four paper corners, as in an album. */
+.photo-print {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 12px;
+  border: 1px solid var(--w-line);
+  background: var(--w-surface);
+}
+
+.photo-print img {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+}
+
+.photo-mount {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: var(--w-ink);
+}
+
+.photo-mount-a {
+  inset: 4px auto auto 4px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.photo-mount-b {
+  inset: 4px 4px auto auto;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.photo-mount-c {
+  inset: auto 4px 4px auto;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.photo-mount-d {
+  inset: auto auto 4px 4px;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.photo-sizes h2 {
+  font-size: 1rem;
+}
+
+.photo-bar {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  margin-bottom: 8px;
+  font-size: 0.93rem;
+}
+
+.photo-track {
+  height: 14px;
+  border: 1px solid var(--w-line-strong);
+  background: var(--w-surface);
+}
+
+.photo-fill {
+  display: block;
+  height: 100%;
+  background: var(--w-accent);
+}
+
+.photo-size {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  justify-content: space-between;
+  column-gap: 12px;
+  color: var(--w-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-main {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.photo-main > .w-btn {
+  justify-self: start;
+}
+
+.photo-talk {
+  display: grid;
+  gap: 22px;
+}
+
+.photo-main > .w-error {
+  margin: 0;
+}
+
+.photo-talk:empty {
+  display: none;
+}
+
+.photo-entry {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--w-line);
+}
+
+.photo-entry:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.photo-entry h2 {
+  font-size: 1.12rem;
+}
+
+.photo-answer h3,
+.photo-answer h4,
+.photo-answer h5 {
+  font-size: 1rem;
+}
+
+.photo-copy {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--w-ink);
+  font: inherit;
+  font-size: 0.93rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.photo-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.photo-tasks .w-btn {
+  min-height: 60px;
+}
+
+.photo-ask {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.photo-ask textarea {
+  min-height: 58px;
+}
+
+.photo-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.photo-chip {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--w-line-strong);
+  border-radius: 8px;
+  background: var(--w-surface);
+  color: var(--w-ink);
+  font: inherit;
+  font-size: 0.97rem;
+  cursor: pointer;
+}
+
+.photo-chip:hover:not(:disabled) {
+  border-color: var(--w-ink);
+}
+
+.photo-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

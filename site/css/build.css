@@ -1,0 +1,640 @@
+/* The builder. The preview (pv-) and the small parts (b-) are also used by the studio. */
+
+/* ------------------------------------------------------------------- steps */
+
+.b-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.b-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--w-ink-soft);
+}
+
+.b-steps li[aria-current] {
+  color: var(--w-ink);
+  font-weight: 700;
+}
+
+.b-step-number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: 6px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.b-steps li[aria-current] .b-step-number {
+  border-color: var(--w-on-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.b-steps li[data-done] .b-step-number {
+  border-color: var(--w-ink);
+  background: var(--w-ink);
+  color: var(--w-bg);
+}
+
+@media (max-width: 520px) {
+  .b-steps {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .b-steps li {
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+}
+
+/* ----------------------------------------------------------------- gallery */
+
+.b-gallery {
+  padding-bottom: 72px;
+}
+
+.b-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.b-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  border: 2px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.b-card:hover {
+  border-color: var(--w-ink);
+}
+
+.b-card .s-preview {
+  padding: 18px 18px 0;
+  background: var(--w-sunken);
+}
+
+.b-card-words {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+  border-top: 2px solid var(--w-ink);
+}
+
+.b-card-words strong {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.b-card-words > span {
+  color: var(--w-ink-soft);
+  line-height: 1.65;
+}
+
+.b-card-words > .b-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--w-ink);
+}
+
+.b-others {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 2px solid var(--w-line);
+}
+
+.b-others p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ editor */
+
+.b-editor-head {
+  padding-block: 20px 8px;
+}
+
+.b-editor-head h1 {
+  margin-bottom: 0.2em;
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem);
+}
+
+.b-editor-head .s-lead {
+  margin-bottom: 20px;
+}
+
+.b-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* This arrow points back, so it is the mirror of the usual one. */
+.b-back .s-icon-arrow {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .b-back .s-icon-arrow {
+  transform: none;
+}
+
+.b-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px;
+  padding-bottom: 72px;
+}
+
+.b-part {
+  margin-bottom: 40px;
+}
+
+.b-part h2 {
+  font-size: 1.4rem;
+}
+
+.b-suggest {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 36px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--w-sunken);
+}
+
+.b-suggest .w-btn {
+  justify-self: start;
+  background: var(--w-surface);
+}
+
+.b-suggest p {
+  margin: 0;
+}
+
+/* A button inside a sentence. The space around it can be pressed too, without pushing the lines apart. */
+.b-link {
+  margin-block: -9px;
+  padding: 9px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--w-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.b-status {
+  padding: 10px 14px;
+  border-inline-start: 6px solid var(--w-marker);
+  background: var(--w-surface);
+}
+
+.b-status:empty {
+  display: none;
+}
+
+.b-fields {
+  display: grid;
+  gap: 26px;
+}
+
+.b-fields .w-note {
+  margin: 0;
+}
+
+.b-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.b-count {
+  flex: none;
+  color: var(--w-ink-soft);
+  font-size: 0.87rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.b-count[data-over='true'] {
+  color: var(--w-bad);
+  font-weight: 700;
+}
+
+.b-problem {
+  font-size: 0.95rem;
+}
+
+.b-problem:empty {
+  display: none;
+}
+
+.b-problem[data-level='error'] {
+  color: var(--w-bad);
+  font-weight: 600;
+}
+
+.b-problem[data-level='note'] {
+  color: var(--w-ink-soft);
+}
+
+.b-fields [aria-invalid='true'] {
+  border: 2px solid var(--w-bad);
+}
+
+.b-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.b-group legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.b-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.b-swatch {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--w-surface);
+  border-radius: 8px;
+  outline: 1px solid var(--w-line-strong);
+  background: var(--b-color);
+  cursor: pointer;
+}
+
+.b-swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.b-swatch:has(:checked) {
+  outline: 3px solid var(--w-ink);
+}
+
+.b-swatch:has(:checked)::after {
+  content: '';
+  position: absolute;
+  inset: 13px 11px 15px;
+  border: solid #ffffff;
+  border-width: 0 0 4px 4px;
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
+
+.b-swatch:has(:focus-visible) {
+  outline: 3px solid var(--w-marker);
+  box-shadow: 0 0 0 6px var(--w-ink);
+}
+
+.b-own input {
+  width: 72px;
+  height: 44px;
+  padding: 4px;
+  border: 1px solid var(--w-line-strong);
+  border-radius: 8px;
+  background: var(--w-surface);
+  cursor: pointer;
+}
+
+/* A row of choices that looks like one control. */
+.b-choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.b-choice label {
+  position: relative;
+}
+
+.b-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.b-choice span {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 6px 18px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: var(--w-radius);
+  background: var(--w-surface);
+  font-weight: 600;
+}
+
+.b-choice :checked + span {
+  border-color: var(--w-ink);
+  background: var(--w-ink);
+  color: var(--w-bg);
+}
+
+.b-choice :focus-visible + span {
+  outline: 3px solid var(--w-marker);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--w-ink);
+}
+
+/* Fingers need more room than a mouse. */
+@media (max-width: 900px), (pointer: coarse) {
+  .b-link {
+    min-height: 44px;
+    margin-block: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- the file */
+
+.b-download {
+  width: 100%;
+  min-height: 58px;
+  margin-bottom: 16px;
+  border-color: var(--w-on-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  font-size: 1.15rem;
+  --d-mark: var(--w-on-marker);
+}
+
+.b-result {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 2px solid var(--w-ink);
+  border-radius: var(--w-radius);
+  background: var(--w-surface);
+}
+
+.b-result p {
+  margin: 4px 0 0;
+}
+
+.b-more {
+  border-top: 2px solid var(--w-line);
+}
+
+.b-more:last-of-type {
+  border-bottom: 2px solid var(--w-line);
+}
+
+.b-more summary {
+  min-height: 52px;
+  padding: 12px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.b-more > :not(summary) {
+  margin-bottom: 18px;
+}
+
+.b-help {
+  display: grid;
+  gap: 10px;
+  padding-inline-start: 1.6em;
+}
+
+.b-help li::marker {
+  font-weight: 700;
+}
+
+.b-warning {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 2px solid var(--w-on-marker);
+  border-radius: var(--w-radius);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  --d-mark: var(--w-marker);
+}
+
+.b-warning p {
+  margin: 0;
+}
+
+.b-rules {
+  margin: 16px 0 0;
+}
+
+.b-learn {
+  margin-bottom: 0;
+  padding-top: 8px;
+}
+
+/* Two buttons that stay in reach of the thumb. On a wide screen both things are already in view. */
+.b-bar {
+  display: none;
+}
+
+/* ------------------------------------------------------------- the preview */
+
+.b-preview {
+  position: sticky;
+  top: 16px;
+}
+
+.b-preview > .w-error {
+  margin: 12px 0 0;
+}
+
+.pv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.pv-bar h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.pv-switch {
+  display: inline-flex;
+  border: 2px solid var(--w-line-strong);
+  border-radius: var(--w-radius);
+  overflow: hidden;
+}
+
+.pv-switch button {
+  min-height: 44px;
+  padding: 4px 16px;
+  border: 0;
+  background: var(--w-surface);
+  color: var(--w-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pv-switch button[aria-pressed='true'] {
+  background: var(--w-ink);
+  color: var(--w-bg);
+}
+
+.pv-switch button:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+.pv-frame {
+  position: relative;
+  height: min(720px, calc(100vh - 190px));
+  min-height: 440px;
+  overflow: hidden;
+}
+
+.pv-frame iframe {
+  position: absolute;
+  display: block;
+  border: 0;
+  background: var(--w-bg);
+}
+
+.pv-frame iframe[data-waiting] {
+  visibility: hidden;
+}
+
+.pv-frame[data-size='phone'] {
+  width: min(100%, 391px);
+  margin-inline: auto;
+  border: 8px solid var(--w-ink);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.pv-frame[data-size='phone'] iframe {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pv-frame[data-size='wide'] {
+  border: 3px solid var(--w-ink);
+  border-radius: 10px;
+  background: var(--w-surface);
+}
+
+/* The frame is really 1000px wide, so the app lays itself out as it would on a computer. */
+.pv-frame[data-size='wide'] iframe {
+  top: 0;
+  left: 0;
+  width: calc(100% / var(--pv-scale, 1));
+  height: calc(100% / var(--pv-scale, 1));
+  transform: scale(var(--pv-scale, 1));
+  transform-origin: 0 0;
+}
+
+.pv-note {
+  max-width: 56ch;
+  margin: 12px auto 0;
+  color: var(--w-ink-soft);
+  font-size: 0.93rem;
+}
+
+.pv-note .w-badge {
+  color: var(--w-on-marker);
+}
+
+@media (max-width: 900px) {
+  .b-editor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .b-preview {
+    position: static;
+    scroll-margin-top: 12px;
+  }
+  .pv-frame {
+    height: min(640px, calc(100vh - 210px));
+  }
+  .b-bar {
+    position: sticky;
+    z-index: 10;
+    inset-block-end: var(--s-bar-bottom, 0);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px var(--s-gap, 16px);
+    border-top: 2px solid var(--w-ink);
+    background: var(--w-bg);
+  }
+}
+
+@media (max-width: 760px) {
+  /* The two bars at the end must not cover the field that has the focus. */
+  html:has(.b-bar) {
+    scroll-padding-bottom: calc(var(--s-bar-bottom, 0px) + 92px);
+  }
+}
+
+@media (max-width: 600px) {
+  .pv-switch {
+    display: none;
+  }
+  .pv-frame[data-size='phone'] {
+    width: 100%;
+    border-width: 3px;
+  }
+}

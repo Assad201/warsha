@@ -1,0 +1,49 @@
+name: خطأ / Bug
+description: شيء لا يعمل كما يجب. Something does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        اكتب بالعربية أو الإنجليزية. **لا تلصق مفتاحك** ولا أي معلومات خاصة، لا في النص ولا في الصور.
+
+        Write in Arabic or English. **Do not paste your key** or anything private, in text or in pictures.
+  - type: textarea
+    id: what
+    attributes:
+      label: ماذا حدث؟ وماذا كنت تتوقع؟ / What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: كيف نكرر الخطأ؟ / How can we make it happen again?
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: أين ظهر؟ / Where?
+      options:
+        - الموقع / The site
+        - تطبيق جاهز / A ready app
+        - warsha.js
+        - create-warsha-app
+        - الخادم الصغير / The small server (deploy)
+        - مكان آخر / Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: المتصفح والجهاز / Browser and device
+      placeholder: Safari 26, iPhone
+  - type: textarea
+    id: message
+    attributes:
+      label: رسالة الخطأ إن وجدت / The error message, if there is one
+      render: text

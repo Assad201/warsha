@@ -1,0 +1,60 @@
+{
+  "id": "quiz",
+  "color": "#9a2f62",
+  "name": { "ar": "صانع الاختبارات", "en": "Quiz maker" },
+  "summary": {
+    "ar": "اختبار قصير في أي موضوع أو من أي نص، تلعبه وحدك أو مع من حولك.",
+    "en": "A short quiz on any topic or text, to play alone or in turns."
+  },
+  "level": 1,
+  "uses": ["json", "game"],
+  "inspiredBy": null,
+  "teaches": {
+    "ar": ["طلب بيانات بشكل محدد بدل نص حر", "فحص رد النموذج قبل عرضه", "خلط الخيارات بالكود لأن النموذج يميل إلى مواضع معينة"],
+    "en": ["Asking for data in a fixed shape instead of free text", "Checking the reply before showing it", "Shuffling options in code, because models favour certain positions"]
+  },
+  "fields": [
+    {
+      "id": "topic",
+      "type": "text",
+      "maxLength": 200,
+      "label": { "ar": "الموضوع المقترح", "en": "Suggested topic" },
+      "help": { "ar": "يظهر جاهزاً في الخانة، ويمكن للاعب تغييره.", "en": "It is filled in at the start. Players can change it." },
+      "default": { "ar": "الماء في حياتنا", "en": "Water in our lives" }
+    },
+    {
+      "id": "count",
+      "type": "select",
+      "label": { "ar": "عدد الأسئلة", "en": "Number of questions" },
+      "default": "5",
+      "options": [
+        { "value": "5", "label": { "ar": "5 أسئلة", "en": "5 questions" } },
+        { "value": "8", "label": { "ar": "8 أسئلة", "en": "8 questions" } },
+        { "value": "10", "label": { "ar": "10 أسئلة", "en": "10 questions" } }
+      ]
+    },
+    {
+      "id": "level",
+      "type": "select",
+      "label": { "ar": "الصعوبة", "en": "Difficulty" },
+      "default": "easy",
+      "options": [
+        { "value": "easy", "label": { "ar": "سهل", "en": "Easy" } },
+        { "value": "medium", "label": { "ar": "متوسط", "en": "Medium" } },
+        { "value": "hard", "label": { "ar": "صعب", "en": "Hard" } }
+      ]
+    },
+    {
+      "id": "timer",
+      "type": "select",
+      "label": { "ar": "المؤقت", "en": "Timer" },
+      "help": { "ar": "الأفضل تركه مغلقاً، فبعض الناس يحتاجون وقتاً أطول للقراءة.", "en": "Best left off: some people need longer to read." },
+      "default": "0",
+      "options": [
+        { "value": "0", "label": { "ar": "بلا مؤقت", "en": "No timer" } },
+        { "value": "20", "label": { "ar": "20 ثانية لكل سؤال", "en": "20 seconds a question" } },
+        { "value": "40", "label": { "ar": "40 ثانية لكل سؤال", "en": "40 seconds a question" } }
+      ]
+    }
+  ]
+}

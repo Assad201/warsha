@@ -1,0 +1,20 @@
+# scripts/check-repo.mjs reads this file too. Keep the patterns simple: a name, a name with *, or a path from the root.
+node_modules/
+dist/
+coverage/
+graphify-out/
+playwright-report/
+test-results/
+/packages/create-warsha-app/assets/
+/packages/create-warsha-app/LICENSE
+/packages/warsha-core/LICENSE
+package-lock.json
+.env
+.env.*
+.dev.vars
+.wrangler/
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.tgz

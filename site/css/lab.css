@@ -1,0 +1,322 @@
+/* The lab: a shelf of experiments, two prompts side by side, and what came back. */
+
+.lab {
+  padding-bottom: 80px;
+}
+
+.lab-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.lab-shelf button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 8px 12px;
+  border: 2px solid var(--w-line);
+  border-radius: var(--w-radius);
+  background: var(--w-surface);
+  color: var(--w-ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lab-shelf button:hover {
+  border-color: var(--w-ink);
+}
+
+.lab-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--w-sunken);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lab-shelf button[aria-pressed='true'] {
+  border-color: var(--w-ink);
+}
+
+.lab-shelf button[aria-pressed='true'] .lab-number {
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.lab-lesson {
+  max-width: 72ch;
+  margin-block: 20px 32px;
+  padding-inline-start: 16px;
+  border-inline-start: 6px solid var(--w-marker);
+  font-size: 1.12rem;
+}
+
+.lab-lesson p {
+  margin: 0 0 6px;
+}
+
+/* --------------------------------------------------------------- two sides */
+
+.lab-sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.lab-sides[data-sides='2'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.lab-side {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.lab-side > * {
+  min-width: 0;
+}
+
+.lab-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  border-radius: 6px;
+  background: var(--w-ink);
+  color: var(--w-bg);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lab-side .w-field textarea.lab-system {
+  min-height: 92px;
+}
+
+.lab-more {
+  border-top: 1px solid var(--w-line);
+}
+
+.lab-more summary {
+  min-height: 46px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lab-more pre {
+  overflow-wrap: anywhere;
+  max-height: 340px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+/* ------------------------------------------------------------------- shape */
+
+.lab-schema {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.lab-schema h2 {
+  font-size: 1.25rem;
+}
+
+.lab-rows {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) 46px;
+  gap: 8px;
+}
+
+.lab-rows .w-btn {
+  padding: 0;
+}
+
+.lab-rows .b-problem,
+.lab-options {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.lab-schema .lab-more {
+  margin-top: 14px;
+}
+
+/* ---------------------------------------------------------------- settings */
+
+.lab-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px 40px;
+  margin-block: 24px;
+}
+
+.lab-image .w-label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.lab-image img {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--w-line-strong);
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.lab-compare {
+  font-weight: 600;
+}
+
+.lab-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-bottom: 24px;
+}
+
+.lab-run .w-btn {
+  min-width: 210px;
+  min-height: 54px;
+  font-size: 1.1rem;
+}
+
+.lab-run p {
+  margin: 0;
+}
+
+/* ----------------------------------------------------------------- answers */
+
+.lab-answer {
+  min-width: 0;
+  padding: 18px;
+  border: 2px solid var(--w-ink);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.lab-answer h3 .lab-letter {
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+}
+
+.lab-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  color: var(--w-ink-soft);
+  font-size: 0.93rem;
+}
+
+.lab-words {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+.lab-words > :last-child {
+  margin-bottom: 0;
+}
+
+.lab-words pre {
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+
+.lab-answer .w-error {
+  margin-bottom: 14px;
+}
+
+.lab-answer .w-error p {
+  margin: 0 0 4px;
+}
+
+.lab-events {
+  display: grid;
+  gap: 8px;
+}
+
+.lab-events li[data-type='refused']::marker {
+  color: var(--w-bad);
+  font-weight: 700;
+}
+
+.lab-events li[data-type='done']::marker {
+  color: var(--w-good);
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .lab-sides[data-sides='2'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab-shelf button {
+    gap: 9px;
+    padding: 8px;
+    font-size: 0.95rem;
+  }
+  .lab-rows li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 46px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--w-line);
+  }
+  .lab-row-about {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .lab-side,
+  .lab-schema,
+  .lab-answer {
+    padding: 14px;
+  }
+  /* The send button stays in reach while two long prompts scroll by. */
+  .lab-run {
+    position: sticky;
+    z-index: 10;
+    inset-block-end: var(--s-bar-bottom, 0);
+    margin-inline: calc(-1 * var(--s-gap, 16px));
+    padding: 10px var(--s-gap, 16px);
+    border-top: 2px solid var(--w-ink);
+    background: var(--w-bg);
+  }
+  .lab-run .w-btn {
+    width: 100%;
+  }
+  .lab-run p {
+    font-size: 0.87rem;
+    line-height: 1.5;
+  }
+}

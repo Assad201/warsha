@@ -1,0 +1,54 @@
+{
+  "id": "library",
+  "color": "#7a3b2e",
+  "name": { "ar": "المكتبة والقارئ", "en": "Library and reader" },
+  "summary": {
+    "ar": "رف كتب وقارئ هادئ، ومعه مساعد يشرح ويلخص ويجيب من الفصل المفتوح وحده.",
+    "en": "A shelf and a calm reader, with a helper that explains, summarises and answers from the open chapter only."
+  },
+  "level": 3,
+  "uses": ["text", "json", "stream", "offline"],
+  "inspiredBy": "library",
+  "teaches": {
+    "ar": ["قاعدة الثقة: الذكاء الاصطناعي لا يكتب داخل نص له مصدر", "التأكد بالكود من أن الاقتباس موجود في النص", "حفظ مكان القراءة بموضع الحرف لا برقم الصفحة", "اتجاه الصفحات حسب لغة الكتاب"],
+    "en": ["The trust rule: AI never writes into a text that has a source", "Checking in code that a quote really is in the text", "Remembering a place by letter, not by page number", "Page direction that follows the language of the book"]
+  },
+  "fields": [
+    {
+      "id": "welcome",
+      "type": "text",
+      "maxLength": 160,
+      "label": { "ar": "الجملة تحت العنوان", "en": "The line under the title" },
+      "default": { "ar": "اختر كتاباً، وسيفتح من حيث توقفت.", "en": "Pick a book. It opens where you stopped." }
+    },
+    {
+      "id": "paper",
+      "type": "select",
+      "label": { "ar": "لون الصفحة في البداية", "en": "Page colour at the start" },
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": { "ar": "مثل الجهاز", "en": "Same as the device" } },
+        { "value": "day", "label": { "ar": "نهاري", "en": "Day" } },
+        { "value": "sepia", "label": { "ar": "ورقي", "en": "Sepia" } },
+        { "value": "night", "label": { "ar": "ليلي", "en": "Night" } }
+      ]
+    },
+    {
+      "id": "helper",
+      "type": "toggle",
+      "label": { "ar": "مساعد القراءة بالذكاء الاصطناعي", "en": "AI reading helper" },
+      "help": { "ar": "أغلقه إذا أردت قارئاً فقط.", "en": "Turn it off for a plain reader." },
+      "default": true
+    },
+    {
+      "id": "manner",
+      "type": "textarea",
+      "maxLength": 400,
+      "label": { "ar": "كيف يشرح المساعد؟", "en": "How should the helper explain?" },
+      "default": {
+        "ar": "اشرح ببساطة وباختصار، مثل صديق قرأ الكتاب قبلي، ولا تكشف ما يأتي بعد هذا الفصل.",
+        "en": "Explain simply and briefly, like a friend who read the book before me, and do not reveal what comes after this chapter."
+      }
+    }
+  ]
+}

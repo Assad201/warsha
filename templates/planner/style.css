@@ -1,0 +1,343 @@
+.planner-app {
+  max-width: 900px;
+}
+
+.planner-form {
+  gap: 20px;
+}
+
+.planner-form .w-label {
+  font-size: 1.05rem;
+}
+
+.planner-days-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 14px;
+}
+
+/* One strip of seven, so that each day is wide enough to press on a small phone. */
+.planner-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  overflow: hidden;
+  border: 2px solid var(--w-ink);
+  border-radius: var(--w-radius);
+}
+
+.planner-days button {
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--w-line-strong);
+  background: var(--w-surface);
+  color: var(--w-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.planner-days button:first-child {
+  border-inline-start: 0;
+}
+
+.planner-days button[aria-pressed='true'] {
+  background: var(--w-accent);
+  color: var(--w-on-accent);
+}
+
+.planner-days button:focus-visible {
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 2px var(--w-ink);
+}
+
+.planner-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.planner-health {
+  max-width: 72ch;
+  margin: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--w-marker);
+}
+
+.planner-plan {
+  margin-bottom: 28px;
+  scroll-margin-top: 12px;
+}
+
+.planner-plan:focus {
+  outline: none;
+}
+
+.planner-plan > h2 {
+  font-size: clamp(1.3rem, 4.4vw, 1.7rem);
+}
+
+/* The week as a path with a flag for every planned day. */
+.planner-progress {
+  margin-block: 20px;
+}
+
+.planner-progress > p {
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+
+.planner-trail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.planner-trail button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--w-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.planner-trail button:hover span {
+  text-decoration: underline;
+}
+
+.planner-trail svg {
+  display: block;
+  width: 100%;
+  height: 84px;
+  overflow: visible;
+}
+
+[dir='rtl'] .planner-trail svg {
+  transform: scaleX(-1);
+}
+
+.planner-off {
+  color: var(--w-ink-soft);
+}
+
+.planner-ground,
+.planner-pole {
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 2.5;
+}
+
+/* Wider than the picture, so that the ground of the seven days joins into one line. */
+.planner-ground {
+  stroke-width: 3;
+  transform: scaleX(6);
+  transform-origin: 24px 66px;
+}
+
+.planner-stone {
+  fill: var(--w-bg);
+  stroke: var(--w-ink);
+  stroke-width: 2.5;
+}
+
+.planner-flag {
+  fill: var(--w-surface);
+  stroke: var(--w-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.planner-full .planner-flag {
+  fill: var(--w-marker);
+}
+
+.planner-trail li {
+  overflow: hidden;
+  padding: 3px 1px;
+}
+
+.planner-fixes {
+  margin-bottom: 20px;
+  padding: 4px 16px;
+  border: 1px dashed var(--w-line-strong);
+  border-radius: var(--w-radius);
+  font-size: 0.95rem;
+}
+
+.planner-fixes summary,
+.planner-new summary {
+  min-height: 44px;
+  padding-block: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.planner-cards {
+  display: grid;
+  gap: 0;
+  border-top: 3px solid var(--w-ink);
+}
+
+.planner-day {
+  display: grid;
+  gap: 4px 28px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--w-line-strong);
+}
+
+.planner-day h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.planner-day ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .planner-trail {
+    font-size: 0.93rem;
+  }
+
+  .planner-day {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .planner-day > :not(header) {
+    grid-column: 2;
+  }
+
+  .planner-day > header {
+    grid-row: 1 / span 3;
+  }
+}
+
+.planner-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--w-ink-soft);
+}
+
+.planner-when strong {
+  color: var(--w-ink);
+}
+
+.planner-day .w-check {
+  align-items: start;
+  padding-block: 9px;
+}
+
+.planner-day .w-check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 3px 0 0;
+}
+
+.planner-task {
+  flex: 1;
+}
+
+.planner-kind {
+  flex: none;
+  color: var(--w-ink-soft);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  text-align: end;
+}
+
+.planner-kind b {
+  display: block;
+  color: var(--w-ink);
+}
+
+.planner-day :checked ~ .planner-task {
+  color: var(--w-ink-soft);
+  text-decoration: line-through;
+}
+
+.planner-link {
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--w-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.planner-link:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.planner-state:empty {
+  display: none;
+}
+
+.planner-state > :last-child {
+  margin-bottom: 0;
+}
+
+.planner-export {
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.planner-export h2 {
+  font-size: 1.2rem;
+}
+
+.planner-export > .w-note {
+  margin: 12px 0;
+}
+
+.planner-new {
+  margin-bottom: 20px;
+  padding: 4px 20px 18px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+}
+
+.planner-new:not([open]) {
+  padding-bottom: 4px;
+}
+
+/* Leaves each day of the strip 44px on a phone that is 360px wide. */
+@media (max-width: 480px) {
+  .planner-new {
+    padding-inline: 5px;
+  }
+
+  .planner-new summary {
+    padding-inline: 12px;
+  }
+}
+
+.planner-end {
+  margin-top: 20px;
+}

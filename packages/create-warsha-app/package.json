@@ -1,0 +1,22 @@
+{
+  "name": "create-warsha-app",
+  "version": "0.1.0",
+  "description": "Makes a small AI app that uses the free Gemini API, from a ready template, in Arabic or English.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "bin": { "create-warsha-app": "bin/create-warsha-app.js" },
+  "files": ["bin", "src", "assets"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Assad201/warsha.git",
+    "directory": "packages/create-warsha-app"
+  },
+  "homepage": "https://assad201.github.io/warsha/",
+  "bugs": "https://github.com/Assad201/warsha/issues",
+  "keywords": ["gemini", "ai", "beginners", "arabic", "template"],
+  "scripts": {
+    "prepack": "node scripts/assets.mjs copy",
+    "postpack": "node scripts/assets.mjs clean"
+  }
+}

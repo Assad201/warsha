@@ -1,0 +1,70 @@
+{
+  "id": "maze",
+  "color": "#8a5a00",
+  "name": { "ar": "متاهة الغرف", "en": "Maze of rooms" },
+  "summary": {
+    "ar": "لعبة متاهة ثلاثية الأبعاد يصمم الذكاء الاصطناعي شكل مستواها من وصفك.",
+    "en": "A 3D maze game where the AI designs the look of a level from your description."
+  },
+  "level": 3,
+  "uses": ["game", "json", "offline"],
+  "inspiredBy": "backrooms",
+  "teaches": {
+    "ar": [
+      "بناء متاهة لها حل دائماً",
+      "رسم عالم ثلاثي الأبعاد بدون مكتبات",
+      "ضبط ما يرسله النموذج قبل استعماله",
+      "اختبار لعبة كاملة بلاعب آلي"
+    ],
+    "en": [
+      "Building a maze that can always be solved",
+      "Drawing a 3D world without libraries",
+      "Correcting what the model sends before using it",
+      "Testing a whole game with a robot player"
+    ]
+  },
+  "fields": [
+    {
+      "id": "intro",
+      "type": "textarea",
+      "maxLength": 240,
+      "label": { "ar": "جملة شاشة البداية", "en": "Text on the title screen" },
+      "help": { "ar": "جملة أو جملتان تدخلان اللاعب في الجو.", "en": "One or two sentences that set the mood." },
+      "default": {
+        "ar": "غرف فارغة لا تنتهي. اجمع المفاتيح ثم ابحث عن الباب.",
+        "en": "Empty rooms that never end. Collect the keys, then find the door."
+      }
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "maxLength": 300,
+      "label": { "ar": "المكان المقترح للتصميم", "en": "The place suggested for a design" },
+      "help": { "ar": "يظهر جاهزاً في خانة «صمّم مستوى».", "en": "It is already filled in under \"Design a level\"." },
+      "default": { "ar": "مسبح مهجور في الليل", "en": "An abandoned swimming pool at night" }
+    },
+    {
+      "id": "difficulty",
+      "type": "select",
+      "label": { "ar": "الصعوبة عند البداية", "en": "Difficulty at the start" },
+      "default": "easy",
+      "options": [
+        { "value": "easy", "label": { "ar": "سهل", "en": "Easy" } },
+        { "value": "normal", "label": { "ar": "متوسط", "en": "Normal" } },
+        { "value": "hard", "label": { "ar": "صعب", "en": "Hard" } }
+      ]
+    },
+    {
+      "id": "calm",
+      "type": "toggle",
+      "label": { "ar": "الوضع الهادئ (بدون الكائن)", "en": "Calm mode (no creature)" },
+      "default": false
+    },
+    {
+      "id": "map",
+      "type": "toggle",
+      "label": { "ar": "اعرض خريطة صغيرة", "en": "Show a small map" },
+      "default": true
+    }
+  ]
+}

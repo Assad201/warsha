@@ -1,0 +1,48 @@
+{
+  "id": "writer",
+  "color": "#7a2e4a",
+  "name": { "ar": "محرر النصوص", "en": "Writing helper" },
+  "summary": {
+    "ar": "الصق نصك ليحسّنه النموذج أو يختصره أو يغيّر أسلوبه، وترى كل كلمة تغيّرت.",
+    "en": "Paste your text to improve it, shorten it or change its tone, and see every word that changed."
+  },
+  "level": 1,
+  "uses": ["text", "stream"],
+  "inspiredBy": null,
+  "teaches": {
+    "ar": ["كتابة تعليمات مختلفة لكل زر", "طلب جزأين في رد واحد", "مقارنة نصين كلمة بكلمة"],
+    "en": ["Writing different instructions for each button", "Asking for two parts in one reply", "Comparing two texts word by word"]
+  },
+  "fields": [
+    {
+      "id": "voice",
+      "type": "textarea",
+      "maxLength": 500,
+      "label": { "ar": "أسلوبك في الكتابة", "en": "Your way of writing" },
+      "help": { "ar": "قواعد يتبعها المحرر في كل مرة.", "en": "Rules the helper follows every time." },
+      "default": {
+        "ar": "جمل قصيرة وواضحة. بلا مبالغة ولا عبارات مكررة. احتفظ بصوت الكاتب.",
+        "en": "Short, clear sentences. No exaggeration and no stock phrases. Keep the writer's own voice."
+      }
+    },
+    {
+      "id": "avoid",
+      "type": "text",
+      "maxLength": 300,
+      "label": { "ar": "كلمات لا تريدها", "en": "Words you do not want" },
+      "help": { "ar": "ضع فاصلة بين كل كلمتين. ينبهك التطبيق إذا بقيت واحدة منها.", "en": "Put commas between them. The app tells you if one is still there." },
+      "default": { "ar": "تجدر الإشارة، في عالمنا اليوم، لا شك أن", "en": "delve, game-changer, in today's world" }
+    },
+    {
+      "id": "kind",
+      "type": "select",
+      "label": { "ar": "نوع النص في البداية", "en": "Kind of text at first" },
+      "default": "email",
+      "options": [
+        { "value": "email", "label": { "ar": "رسالة", "en": "Email" } },
+        { "value": "post", "label": { "ar": "منشور", "en": "Post" } },
+        { "value": "essay", "label": { "ar": "مقال", "en": "Article" } }
+      ]
+    }
+  ]
+}

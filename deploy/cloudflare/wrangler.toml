@@ -1,0 +1,23 @@
+# Settings for the Cloudflare Worker. The Gemini key is NOT here. Add it with:
+#   npx wrangler secret put GEMINI_API_KEY
+
+name = "warsha-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# The addresses of your own app, separated by commas. Nothing after the domain.
+ALLOWED_ORIGINS = "https://your-name.github.io"
+REQUESTS_PER_VISITOR_DAY = "40"
+REQUESTS_PER_DAY = "300"
+MAX_OUTPUT_TOKENS = "8192"
+
+# Cloudflare counts this one, so it survives a restart of the Worker.
+# It is approximate, and each Cloudflare location counts on its own.
+[[ratelimits]]
+name = "VISITOR_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

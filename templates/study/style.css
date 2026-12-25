@@ -1,0 +1,374 @@
+.study-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.study-art {
+  flex: none;
+  width: clamp(84px, 22vw, 120px);
+  margin-bottom: -13px;
+  stroke: var(--w-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.study-art-card {
+  fill: var(--w-marker);
+}
+
+.study-art-front {
+  fill: var(--w-surface);
+}
+
+.study-art-line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.study-art-box {
+  fill: var(--w-accent);
+}
+
+.study-art-label {
+  fill: var(--w-surface);
+}
+
+.study-stage {
+  scroll-margin-top: 12px;
+}
+
+.study-heading {
+  margin-block: 18px 6px;
+  font-size: 1.35rem;
+}
+
+.study-heading:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.study-heading .w-badge {
+  vertical-align: middle;
+}
+
+.study-notes-input {
+  min-height: 210px;
+}
+
+.study-foot {
+  margin-top: 24px;
+}
+
+/* The real file input is hidden, so its label shows the focus. */
+#file:focus-visible + .study-file {
+  outline: 3px solid var(--w-marker);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--w-ink);
+}
+
+/* Saved decks. */
+.study-decks {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.study-deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.study-open {
+  display: grid;
+  flex: 1 1 200px;
+  gap: 2px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--w-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.study-open:hover {
+  background: var(--w-sunken);
+}
+
+.study-deck-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 700;
+}
+
+/* Tabs look like the tabs of the cards in a card box. */
+.study-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding: 6px 6px 0;
+  border-bottom: 2px solid var(--w-ink);
+}
+
+.study-tab {
+  flex: 1 0 auto;
+  min-height: 46px;
+  padding: 6px 12px;
+  border: 2px solid var(--w-line-strong);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: var(--w-sunken);
+  color: var(--w-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.study-tab[aria-selected='true'] {
+  border-color: var(--w-ink);
+  background: var(--w-surface);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .study-tabs {
+    gap: 3px;
+    padding-inline: 2px;
+  }
+
+  .study-tab {
+    padding-inline: 5px;
+    font-size: 0.93rem;
+  }
+}
+
+/* The five boxes. */
+.study-boxes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-width: 520px;
+  margin: 0 auto 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.study-box {
+  display: grid;
+  justify-items: center;
+  font-size: 0.87rem;
+  text-align: center;
+}
+
+.study-box svg {
+  width: 100%;
+  max-width: 84px;
+  stroke: var(--w-ink);
+  stroke-width: 2;
+}
+
+.study-drawer-card {
+  fill: var(--w-surface);
+}
+
+.study-drawer-front {
+  fill: var(--w-sunken);
+}
+
+.study-box[data-now] .study-drawer-front {
+  fill: var(--w-marker);
+}
+
+.study-drawer-count {
+  fill: var(--w-ink);
+  stroke: none;
+  font: 700 18px var(--w-font);
+}
+
+.study-box[data-now] .study-drawer-count {
+  fill: var(--w-on-marker);
+}
+
+.study-box[data-now] .study-box-name {
+  font-weight: 700;
+}
+
+/* The card, with two more under it. */
+.study-card {
+  display: grid;
+  width: 100%;
+  margin-bottom: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.study-face {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  min-height: 240px;
+  padding: 12px 20px 16px;
+  border: 2px solid var(--w-ink);
+  border-radius: 12px;
+  background: var(--w-surface);
+  box-shadow: 0 8px 0 -3px var(--w-surface), 0 8px 0 -1px var(--w-line-strong), 0 15px 0 -6px var(--w-surface), 0 15px 0 -4px var(--w-line-strong);
+  backface-visibility: hidden;
+  transition: transform 0.35s ease;
+}
+
+.study-back {
+  transform: rotateY(180deg);
+}
+
+.study-flipped .study-face {
+  transform: rotateY(-180deg);
+}
+
+.study-flipped .study-back {
+  transform: rotateY(0);
+}
+
+/* The rule at the top of an index card. */
+.study-face .study-side {
+  margin-inline: -20px;
+  padding: 0 20px 8px;
+  border-bottom: 3px solid var(--w-accent);
+}
+
+.study-side {
+  color: var(--w-ink-soft);
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+
+.study-words {
+  align-self: center;
+  font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.study-turn {
+  color: var(--w-ink-soft);
+  font-size: 0.93rem;
+  text-align: center;
+}
+
+.study-source {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding-inline-start: 14px;
+  border-inline-start: 6px solid var(--w-marker);
+}
+
+.study-source q {
+  quotes: none;
+}
+
+.study-link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--w-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.study-rate {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.study-rate .w-btn {
+  min-height: 56px;
+}
+
+@media (hover: none) {
+  .study-keys {
+    display: none;
+  }
+}
+
+.study-done {
+  padding: 32px 20px;
+  border: 2px dashed var(--w-line-strong);
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* Summary, terms and notes. */
+.study-summary {
+  display: grid;
+  gap: 10px;
+  font-size: 1.12rem;
+}
+
+.study-terms {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.study-terms > div {
+  padding-block: 12px 6px;
+  border-bottom: 1px solid var(--w-line);
+}
+
+.study-terms dt {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.study-terms dd {
+  margin: 0;
+}
+
+.study-notes {
+  padding: 18px 20px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+  white-space: pre-wrap;
+}
+
+.study-notes mark {
+  padding-block: 2px;
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.study-notes mark:focus {
+  outline: none;
+  box-shadow: none;
+}

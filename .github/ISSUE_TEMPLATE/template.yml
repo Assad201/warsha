@@ -1,0 +1,38 @@
+name: تطبيق جاهز جديد / New ready app
+description: فكرة تطبيق يستطيع المبتدئ أن يغيّره ويشاركه. An idea for an app that a beginner can change and share.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ماذا يفعل التطبيق؟ / What does the app do?
+      description: جملة أو جملتان تكفيان. One or two sentences are enough.
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: من سيستخدمه، ومتى؟ / Who would use it, and when?
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: ماذا يستطيع المستخدم أن يغيّر فيه؟ / What can people change in it?
+      placeholder: الاسم، النبرة، عدد الأسئلة… / the name, the tone, the number of questions…
+  - type: textarea
+    id: teaches
+    attributes:
+      label: ماذا يتعلم منه المبتدئ؟ / What does a beginner learn from it?
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: تأكد من هذه النقاط / Please check
+      options:
+        - label: تكفيه النماذج المجانية. The free models are enough for it.
+          required: true
+        - label: ليس موجهاً إلى من هم دون 18 سنة ولا يُحتمل أن يستخدموه. It is not directed at people under 18 or likely to be used by them.
+          required: true
+        - label: لا يقدّم نصائح طبية. It gives no medical advice.
+          required: true
+        - label: أريد أن أكتبه بنفسي. I would like to build it myself.

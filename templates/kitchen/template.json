@@ -1,0 +1,53 @@
+{
+  "id": "kitchen",
+  "color": "#4c6a1e",
+  "name": { "ar": "ماذا أطبخ؟", "en": "What can I cook?" },
+  "summary": {
+    "ar": "صوّر ثلاجتك أو اكتب ما فيها، ثم صحّح القائمة لتحصل على ثلاث وصفات وقائمة مشتريات.",
+    "en": "Photograph your fridge or type what is in it, correct the list, and get three recipes and a shopping list."
+  },
+  "level": 2,
+  "uses": ["image", "json"],
+  "inspiredBy": null,
+  "teaches": {
+    "ar": ["استخراج قائمة من صورة", "ترك القرار الأخير للمستخدم", "فحص رد النموذج بالكود"],
+    "en": ["Getting a list out of a photo", "Leaving the last word to the user", "Checking the model's answer in code"]
+  },
+  "fields": [
+    {
+      "id": "cuisine",
+      "type": "textarea",
+      "maxLength": 400,
+      "label": { "ar": "ما نوع الطبخ؟", "en": "What kind of cooking?" },
+      "help": { "ar": "اكتب المطبخ الذي تحبه وما تملكه من أدوات.", "en": "Name the cuisine you like and the tools you have." },
+      "default": {
+        "ar": "أكل بيتي بسيط، بأدوات عادية وخطوات قليلة.",
+        "en": "Simple home cooking with ordinary tools and few steps."
+      }
+    },
+    {
+      "id": "halal",
+      "type": "select",
+      "label": { "ar": "الطعام الحلال", "en": "Halal food" },
+      "help": { "ar": "يستطيع المستخدم تغييره من داخل التطبيق.", "en": "The user can still change it inside the app." },
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": { "ar": "مفعّل في الواجهة العربية فقط", "en": "On in the Arabic interface only" } },
+        { "value": "on", "label": { "ar": "مفعّل دائماً في البداية", "en": "Always on at first" } },
+        { "value": "off", "label": { "ar": "متوقف في البداية", "en": "Off at first" } }
+      ]
+    },
+    {
+      "id": "people",
+      "type": "select",
+      "label": { "ar": "عدد الأشخاص في البداية", "en": "Number of people at first" },
+      "default": "2",
+      "options": [
+        { "value": "1", "label": { "ar": "شخص واحد", "en": "One person" } },
+        { "value": "2", "label": { "ar": "شخصان", "en": "Two people" } },
+        { "value": "4", "label": { "ar": "أربعة أشخاص", "en": "Four people" } },
+        { "value": "6", "label": { "ar": "ستة أشخاص", "en": "Six people" } }
+      ]
+    }
+  ]
+}

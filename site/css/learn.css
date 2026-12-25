@@ -1,0 +1,546 @@
+/* The lesson list, and the page of one lesson. */
+
+.learn-list {
+  padding-bottom: clamp(48px, 8vw, 104px);
+}
+
+.learn-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 28px;
+  margin-bottom: 28px;
+}
+
+.learn-status p {
+  margin: 0;
+}
+
+.learn-ruler {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[dir='rtl'] .learn-ruler {
+  transform: scaleX(-1);
+}
+
+.learn-tick {
+  fill: var(--w-ink);
+}
+
+.learn-sheet {
+  margin: 0;
+  padding: 0;
+  border-top: 4px solid var(--w-ink);
+  list-style: none;
+}
+
+.learn-sheet li {
+  border-bottom: 1px solid var(--w-line-strong);
+}
+
+.learn-sheet a {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 18px 12px;
+  text-decoration: none;
+}
+
+.learn-sheet a:hover {
+  background: var(--w-surface);
+}
+
+.learn-number {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--w-ink);
+  border-radius: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+[data-state='next'] .learn-number {
+  border-color: var(--w-on-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+[data-state='done'] .learn-number {
+  border-color: var(--w-good);
+  color: var(--w-good);
+}
+
+.learn-row-text strong {
+  display: block;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.learn-row-text > span {
+  color: var(--w-ink-soft);
+}
+
+.learn-minutes {
+  color: var(--w-ink-soft);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- one lesson */
+
+.learn-lesson {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 72px);
+  padding-block: clamp(24px, 4vw, 48px) clamp(48px, 8vw, 104px);
+}
+
+.learn-side {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.learn-side ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-side a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px 12px;
+  border-inline-start: 4px solid var(--w-line);
+  font-size: 0.97rem;
+  line-height: 1.55;
+  text-decoration: none;
+}
+
+.learn-side a:hover {
+  border-color: var(--w-line-strong);
+}
+
+.learn-side a[aria-current] {
+  border-color: var(--w-marker);
+  background: var(--w-surface);
+  font-weight: 700;
+}
+
+.learn-side-mark {
+  color: var(--w-ink-soft);
+  text-align: center;
+}
+
+.learn-side-mark .s-icon {
+  color: var(--w-good);
+  vertical-align: middle;
+}
+
+.learn-body {
+  max-width: 740px;
+}
+
+.learn-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+  margin: 0 0 6px;
+  color: var(--w-ink-soft);
+}
+
+.learn-where a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--w-ink);
+  font-weight: 600;
+}
+
+.learn-body h1 {
+  font-size: clamp(1.9rem, 1.3rem + 2.3vw, 2.9rem);
+}
+
+.learn-goal {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 4px solid var(--w-ink);
+  font-size: 1.15rem;
+}
+
+.learn-text {
+  margin-block: 24px;
+}
+
+.learn-text > :last-child,
+.learn-note div > :last-child,
+.learn-steps div > :last-child,
+.learn-code figcaption > :last-child {
+  margin-bottom: 0;
+}
+
+.learn-text p,
+.learn-text li {
+  line-height: 1.9;
+}
+
+.learn-text h3,
+.learn-text h4 {
+  margin-top: 1.4em;
+  font-size: 1.3rem;
+}
+
+/* Steps hang on one line, like marks on a measuring tape. */
+.learn-steps {
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.learn-steps li {
+  position: relative;
+  padding-inline-start: 58px;
+  padding-bottom: 24px;
+  counter-increment: step;
+}
+
+.learn-steps li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  font-weight: 700;
+}
+
+.learn-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 17px;
+  top: 42px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--w-line-strong);
+}
+
+.learn-steps h2 {
+  margin: 0 0 2px;
+  padding-top: 3px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Code sits on the dark wall in both themes. */
+.learn-code {
+  margin: 28px 0;
+}
+
+.learn-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 6px 6px 18px;
+  border-radius: 12px 12px 0 0;
+  background: var(--s-board);
+  color: var(--s-on-board);
+  direction: ltr;
+}
+
+.learn-code-head > span {
+  font-family: var(--w-mono);
+  font-size: 0.95rem;
+}
+
+.learn-code-head .w-btn {
+  min-height: 44px;
+  padding-inline: 14px;
+  border-color: var(--s-on-board-soft);
+  color: var(--s-on-board);
+  font-size: 0.95rem;
+}
+
+.learn-code-head .w-btn:hover:not(:disabled) {
+  background: var(--s-board-deep);
+}
+
+.learn-code pre {
+  margin: 0;
+  border: 3px solid var(--s-board);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--w-surface);
+  font-size: 0.95rem;
+}
+
+.learn-code figcaption {
+  padding: 10px 4px 0;
+  color: var(--w-ink-soft);
+}
+
+.learn-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  margin-block: 28px;
+  padding: 18px 20px;
+  border-radius: 12px;
+}
+
+.learn-note strong {
+  display: block;
+}
+
+.learn-warning {
+  border: 3px solid var(--w-ink);
+  background: var(--w-surface);
+}
+
+.learn-tip {
+  background: var(--w-sunken);
+}
+
+.learn-tip code {
+  background: var(--w-surface);
+}
+
+.learn-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 28px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: 12px;
+  background: var(--w-surface);
+}
+
+.learn-compare > div {
+  padding: 16px 20px 20px;
+}
+
+.learn-compare > div + div {
+  border-inline-start: 2px solid var(--w-line-strong);
+}
+
+.learn-compare-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+[data-side='bad'] .learn-compare-label {
+  color: var(--w-bad);
+}
+
+[data-side='good'] .learn-compare-label {
+  color: var(--w-good);
+}
+
+.learn-compare-text {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.learn-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-block: 40px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.learn-try p {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.learn-try .w-btn {
+  border-color: #14241f;
+  background: #14241f;
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------------------- quiz */
+
+.learn-quiz {
+  margin-block: 48px 32px;
+}
+
+.learn-question {
+  margin-bottom: 32px;
+}
+
+.learn-question > p {
+  margin-bottom: 10px;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.learn-options {
+  display: grid;
+  gap: 8px;
+}
+
+.learn-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: 10px;
+  background: var(--w-surface);
+  color: var(--w-ink);
+  font: inherit;
+  line-height: 1.6;
+  text-align: start;
+  cursor: pointer;
+}
+
+.learn-options button:hover:not(:disabled) {
+  border-color: var(--w-ink);
+  background: var(--w-sunken);
+}
+
+.learn-options button:disabled {
+  cursor: default;
+}
+
+.learn-options [data-result='right'] {
+  border-color: var(--w-good);
+  color: var(--w-good);
+  font-weight: 700;
+}
+
+.learn-options [data-result='wrong'] {
+  border-color: var(--w-bad);
+  color: var(--w-bad);
+}
+
+.learn-why:not(:empty) {
+  margin-top: 10px;
+  padding: 4px 16px;
+  border-inline-start: 6px solid var(--w-marker);
+}
+
+.learn-why p {
+  margin: 0;
+}
+
+.learn-finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.learn-finish p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--w-good);
+  font-weight: 700;
+}
+
+.learn-finish p:empty {
+  display: none;
+}
+
+.learn-next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 4px solid var(--w-ink);
+}
+
+.learn-next a {
+  display: block;
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+.learn-next small {
+  display: block;
+  color: var(--w-ink-soft);
+  font-size: 0.95rem;
+}
+
+.learn-next span {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.learn-next a:hover span {
+  text-decoration: underline;
+  text-decoration-color: var(--w-marker);
+  text-decoration-thickness: 3px;
+}
+
+.learn-after {
+  grid-column: 2;
+  text-align: end;
+}
+
+@media (max-width: 960px) {
+  .learn-lesson {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learn-side {
+    display: none; /* the first link and the previous and next links lead to the same places */
+  }
+  .learn-body {
+    max-width: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .learn-status {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learn-status .w-btn {
+    justify-self: start;
+  }
+  .learn-sheet a {
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: start;
+    padding-inline: 0;
+  }
+  .learn-minutes {
+    grid-column: 2;
+  }
+  .learn-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learn-compare > div + div {
+    border-inline-start: 0;
+    border-top: 2px solid var(--w-line-strong);
+  }
+}

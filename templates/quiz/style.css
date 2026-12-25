@@ -1,0 +1,493 @@
+.quiz-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* The buzzer stands on the line under the title. */
+.quiz-buzzer {
+  flex: none;
+  width: clamp(84px, 22vw, 120px);
+  margin-bottom: -12px;
+  stroke: var(--w-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.quiz-buzzer-dome {
+  fill: var(--w-accent);
+}
+
+.quiz-buzzer-shine {
+  stroke: var(--w-on-accent);
+}
+
+.quiz-buzzer-collar {
+  fill: var(--w-marker);
+}
+
+.quiz-buzzer-base {
+  fill: var(--w-surface);
+}
+
+/* The first page. */
+.quiz-stage {
+  scroll-margin-top: 12px;
+}
+
+.quiz-setup {
+  gap: 22px;
+}
+
+.quiz-choices,
+.quiz-players {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quiz-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quiz-choices legend,
+.quiz-players legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.quiz-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 14px;
+  border: 1px solid var(--w-line-strong);
+  border-radius: var(--w-radius);
+  cursor: pointer;
+}
+
+.quiz-choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--w-accent);
+}
+
+.quiz-choice:has(input:checked) {
+  border-color: var(--w-ink);
+  background: var(--w-sunken);
+  font-weight: 600;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.quiz-names {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.quiz-names:empty {
+  display: none;
+}
+
+.quiz-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quiz-players .w-note {
+  margin: 10px 0 0;
+}
+
+.quiz-token {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: var(--w-accent);
+  stroke: var(--w-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.quiz-token[data-player='1'] {
+  fill: var(--w-marker);
+}
+
+.quiz-token[data-player='2'] {
+  fill: var(--w-ink);
+}
+
+.quiz-token[data-player='3'] {
+  fill: var(--w-surface);
+}
+
+/* The line of marks: one for each question. */
+.quiz-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+}
+
+.quiz-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.quiz-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quiz-pip {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: 6px;
+}
+
+.quiz-pip[data-state='now'] {
+  border-color: var(--w-ink);
+  background: var(--w-marker);
+}
+
+.quiz-pip[data-state='right'] {
+  border-color: var(--w-good);
+}
+
+.quiz-pip[data-state='wrong'] {
+  border-color: var(--w-bad);
+}
+
+.quiz-pip .quiz-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.quiz-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quiz-icon-right {
+  stroke: var(--w-good);
+}
+
+.quiz-icon-wrong {
+  stroke: var(--w-bad);
+}
+
+/* The question looks like a ticket: two half circles are cut out of the sides at the dashed line. */
+.quiz-ticket {
+  position: relative;
+  margin-bottom: 14px;
+  padding: 0 20px 22px;
+  border: 2px solid var(--w-ink);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.quiz-ticket-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  min-height: 64px;
+  margin-inline: -20px;
+  padding: 10px 24px;
+  border-bottom: 2px dashed var(--w-line-strong);
+}
+
+.quiz-ticket-head::before,
+.quiz-ticket-head::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  width: 12px;
+  height: 22px;
+  border: 2px solid var(--w-ink);
+  background: var(--w-bg);
+}
+
+.quiz-ticket-head::before {
+  inset-inline-start: -2px;
+  border-inline-start: 0;
+  border-start-end-radius: 12px;
+  border-end-end-radius: 12px;
+}
+
+.quiz-ticket-head::after {
+  inset-inline-end: -2px;
+  border-inline-end: 0;
+  border-start-start-radius: 12px;
+  border-end-start-radius: 12px;
+}
+
+.quiz-place {
+  font-weight: 600;
+}
+
+.quiz-turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-turn bdi {
+  font-weight: 700;
+}
+
+.quiz-clock {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: auto;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-clock svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-width: 4;
+  transform: rotate(-90deg);
+}
+
+.quiz-ring-back {
+  stroke: var(--w-line);
+}
+
+.quiz-ring {
+  stroke: var(--w-ink);
+}
+
+.quiz-question {
+  margin: 24px 0 20px;
+  font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+}
+
+.quiz-question:focus,
+.quiz-results h2:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.quiz-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 12px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: var(--w-radius);
+  background: var(--w-surface);
+  color: var(--w-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--w-ink);
+  background: var(--w-sunken);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option[data-state='right'] {
+  border-color: var(--w-good);
+  background: var(--w-sunken);
+  font-weight: 600;
+}
+
+.quiz-option[data-state='wrong'] {
+  border-color: var(--w-bad);
+}
+
+.quiz-letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--w-sunken);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.quiz-option[data-state='right'] .quiz-letter {
+  background: var(--w-surface);
+}
+
+.quiz-option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.quiz-feedback {
+  margin-top: 18px;
+  padding-inline-start: 16px;
+  border-inline-start: 6px solid var(--w-bad);
+}
+
+.quiz-feedback[data-state='right'] {
+  border-color: var(--w-good);
+}
+
+.quiz-feedback p {
+  margin-bottom: 0.5em;
+}
+
+.quiz-feedback .w-btn {
+  margin-top: 8px;
+}
+
+.quiz-verdict {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.quiz-strong {
+  font-weight: 700;
+}
+
+/* The hint about number keys is only useful where there is a keyboard. */
+@media (hover: none) {
+  .quiz-keys {
+    display: none;
+  }
+}
+
+/* The results. */
+.quiz-results > * + * {
+  margin-top: 18px;
+}
+
+.quiz-score {
+  margin-bottom: 0;
+  font-size: 1.4rem;
+}
+
+.quiz-score strong {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.quiz-podium {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 0;
+  padding: 0;
+  border-bottom: 3px solid var(--w-ink);
+  list-style: none;
+}
+
+.quiz-podium li {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.quiz-podium-name {
+  max-width: 100%;
+  font-weight: 600;
+  text-align: center;
+}
+
+.quiz-step {
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  height: calc(52px + 110px * var(--part));
+  padding-top: 6px;
+  border: 2px solid var(--w-ink);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--w-sunken);
+  font-size: 1.5rem;
+}
+
+.quiz-podium [data-first] .quiz-step {
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.quiz-review {
+  display: grid;
+  gap: 18px;
+}
+
+.quiz-review p {
+  margin-bottom: 4px;
+}
+
+.quiz-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.quiz-line .quiz-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 6px;
+}
+
+.quiz-summary {
+  min-height: 44px;
+  padding-block: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quiz-export {
+  margin-bottom: 12px;
+}
+
+.quiz-leave {
+  margin-bottom: 12px;
+}

@@ -1,0 +1,43 @@
+{
+  "id": "study",
+  "color": "#1d5c86",
+  "name": { "ar": "رفيق المذاكرة", "en": "Study companion" },
+  "summary": {
+    "ar": "الصق ملاحظاتك لتحصل على ملخص وبطاقات مراجعة ومصطلحات، ومع كل بطاقة عبارتها من نصك.",
+    "en": "Paste your notes to get a summary, flashcards and key terms, each card tied to a phrase in your text."
+  },
+  "level": 2,
+  "uses": ["json", "offline"],
+  "inspiredBy": null,
+  "teaches": {
+    "ar": ["تقسيم نص طويل ثم جمع النتائج", "طلب العبارة الأصلية مع كل بطاقة والتأكد منها بالكود", "حفظ التقدم في المتصفح والمراجعة المتباعدة"],
+    "en": ["Splitting a long text and joining the results", "Asking for the source phrase of every card and checking it in code", "Saving progress in the browser, with spaced repetition"]
+  },
+  "fields": [
+    {
+      "id": "reader",
+      "type": "text",
+      "maxLength": 200,
+      "label": { "ar": "لمن تُكتب البطاقات؟", "en": "Who are the cards for?" },
+      "help": { "ar": "يغير هذا بساطة الأسئلة والشرح.", "en": "This changes how simple the questions and answers are." },
+      "default": { "ar": "شخص يدرس الموضوع لأول مرة", "en": "Someone studying this for the first time" }
+    },
+    {
+      "id": "cards",
+      "type": "select",
+      "label": { "ar": "عدد البطاقات", "en": "How many cards" },
+      "default": "8",
+      "options": [
+        { "value": "5", "label": { "ar": "قليلة: نحو 5 لكل جزء", "en": "Few: about 5 for each part" } },
+        { "value": "8", "label": { "ar": "متوسطة: نحو 8 لكل جزء", "en": "Medium: about 8 for each part" } },
+        { "value": "12", "label": { "ar": "كثيرة: نحو 12 لكل جزء", "en": "Many: about 12 for each part" } }
+      ]
+    },
+    {
+      "id": "terms",
+      "type": "toggle",
+      "label": { "ar": "استخرج المصطلحات المهمة", "en": "Pick out key terms" },
+      "default": true
+    }
+  ]
+}

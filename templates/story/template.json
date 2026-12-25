@@ -1,0 +1,63 @@
+{
+  "id": "story",
+  "color": "#8a4b12",
+  "name": { "ar": "قصة تختار طريقها", "en": "Choose-your-path story" },
+  "summary": {
+    "ar": "تختار البطل والمكان والجو، ثم تقرر ماذا يحدث في كل فصل حتى النهاية.",
+    "en": "Pick a hero, a place and a mood, then decide what happens in each chapter until the end."
+  },
+  "level": 2,
+  "uses": ["json", "stream", "offline"],
+  "inspiredBy": null,
+  "teaches": {
+    "ar": ["طلب رد بشكل ثابت يفهمه الكود", "إرسال ملخص قصير بدل القصة كلها", "حفظ التقدم ليكمل المستخدم لاحقاً"],
+    "en": ["Asking for a reply in a shape that code can read", "Sending a short summary and not the whole story", "Saving progress so people can continue later"]
+  },
+  "fields": [
+    {
+      "id": "chapters",
+      "type": "select",
+      "label": { "ar": "عدد الفصول", "en": "Number of chapters" },
+      "help": { "ar": "كل فصل طلب واحد من الحصة المجانية.", "en": "Each chapter is one request from the free quota." },
+      "default": "6",
+      "options": [
+        { "value": "4", "label": { "ar": "4 فصول", "en": "4 chapters" } },
+        { "value": "6", "label": { "ar": "6 فصول", "en": "6 chapters" } },
+        { "value": "8", "label": { "ar": "8 فصول", "en": "8 chapters" } }
+      ]
+    },
+    {
+      "id": "heroes",
+      "type": "textarea",
+      "maxLength": 400,
+      "label": { "ar": "الأبطال", "en": "Heroes" },
+      "help": { "ar": "بطل واحد في كل سطر، ستة على الأكثر.", "en": "One hero on each line, six at most." },
+      "default": {
+        "ar": "ساعي بريد لا يضيع أبداً\nمخترعة تصلح كل شيء\nبحّار يخاف من الماء\nطباخة تجمع الأسرار",
+        "en": "A postman who never gets lost\nAn inventor who can fix anything\nA sailor who is afraid of water\nA cook who collects secrets"
+      }
+    },
+    {
+      "id": "places",
+      "type": "textarea",
+      "maxLength": 400,
+      "label": { "ar": "الأماكن", "en": "Places" },
+      "help": { "ar": "مكان واحد في كل سطر، ستة على الأكثر.", "en": "One place on each line, six at most." },
+      "default": {
+        "ar": "سوق قديم لا ينام\nمكتبة تحت الجبل\nمحطة قطار مهجورة\nجزيرة تظهر مرة في السنة",
+        "en": "An old market that never sleeps\nA library under a mountain\nAn abandoned train station\nAn island that appears once a year"
+      }
+    },
+    {
+      "id": "narrator",
+      "type": "textarea",
+      "maxLength": 500,
+      "label": { "ar": "أسلوب الراوي", "en": "How the narrator writes" },
+      "help": { "ar": "اكتب ما تحبه في القصة وما لا تريده فيها.", "en": "Say what you like in a story and what to leave out." },
+      "default": {
+        "ar": "اكتب بلغة بسيطة وصور حية. لا عنف ولا رعب شديد. اجعل لكل اختيار نتيجة واضحة.",
+        "en": "Write in simple language with vivid pictures. No violence and nothing too frightening. Give every choice a clear result."
+      }
+    }
+  ]
+}

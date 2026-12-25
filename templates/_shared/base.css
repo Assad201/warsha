@@ -1,0 +1,409 @@
+/* The shared look of every Warsha app and of the site. Class names start with w-. */
+
+:root {
+  color-scheme: light dark;
+  --w-bg: #f4f7f5;
+  --w-surface: #ffffff;
+  --w-sunken: #e8eeea;
+  --w-ink: #14241f;
+  --w-ink-soft: #4a5c55;
+  --w-line: #c5d1cb;
+  --w-line-strong: #788a82;
+  --w-accent: #0f766e;
+  --w-on-accent: #ffffff;
+  --w-marker: #ffcb2e;
+  --w-on-marker: #14241f;
+  --w-good: #17693c;
+  --w-bad: #a8261b;
+  --w-radius: 10px;
+  --w-space: 16px;
+  --w-font: 'IBM Plex Sans Arabic', 'SF Arabic', 'Segoe UI', 'Noto Sans Arabic', Tahoma, system-ui, sans-serif;
+  --w-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --w-bg: #0f1a17;
+    --w-surface: #182622;
+    --w-sunken: #0a1310;
+    --w-ink: #eaf1ed;
+    --w-ink-soft: #a9bab2;
+    --w-line: #31443d;
+    --w-line-strong: #7d9088;
+    --w-good: #74cf98;
+    --w-bad: #ff9d92;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --w-bg: #0f1a17;
+  --w-surface: #182622;
+  --w-sunken: #0a1310;
+  --w-ink: #eaf1ed;
+  --w-ink-soft: #a9bab2;
+  --w-line: #31443d;
+  --w-line-strong: #7d9088;
+  --w-good: #74cf98;
+  --w-bad: #ff9d92;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--w-bg);
+  color: var(--w-ink);
+  font: 400 1.0625rem/1.75 var(--w-font);
+  overflow-wrap: anywhere;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+
+ul,
+ol {
+  padding-inline-start: 1.5em;
+}
+
+/* Links use the ink colour: the accent is chosen by the user and may be too pale to read. */
+a {
+  color: inherit;
+  text-decoration-color: var(--w-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+img,
+canvas,
+video {
+  max-width: 100%;
+}
+
+code,
+pre {
+  font-family: var(--w-mono);
+  font-size: 0.9em;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--w-sunken);
+  unicode-bidi: isolate;
+}
+
+pre {
+  margin: 0 0 1em;
+  padding: var(--w-space);
+  overflow-x: auto;
+  border: 1px solid var(--w-line);
+  border-radius: var(--w-radius);
+  background: var(--w-sunken);
+  text-align: left;
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--w-marker);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--w-ink);
+}
+
+/* An app page: header, content, and the key box at the end. */
+.w-app {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: 24px max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left));
+}
+
+.w-head {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--w-accent);
+}
+
+.w-head h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+}
+
+.w-head p {
+  margin: 4px 0 0;
+  color: var(--w-ink-soft);
+}
+
+.w-card {
+  margin-bottom: var(--w-space);
+  padding: 20px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.w-card > :last-child {
+  margin-bottom: 0;
+}
+
+.w-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.w-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.w-field {
+  display: grid;
+  gap: 6px;
+}
+
+.w-label {
+  font-weight: 600;
+}
+
+.w-input,
+.w-field select,
+.w-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 13px;
+  border: 1px solid var(--w-line-strong);
+  border-radius: var(--w-radius);
+  background: var(--w-surface);
+  color: var(--w-ink);
+  font: inherit;
+}
+
+textarea.w-input,
+.w-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--w-ink-soft);
+  opacity: 1;
+}
+
+/* An empty field with dir="auto" counts as left to right, which puts an Arabic hint on the wrong side. */
+[dir='auto']:placeholder-shown {
+  direction: inherit;
+}
+
+.w-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 20px;
+  border: 2px solid var(--w-accent);
+  border-radius: var(--w-radius);
+  background: var(--w-accent);
+  color: var(--w-on-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  /* Arabic letters join, so a label must never break inside a word. */
+  overflow-wrap: normal;
+  flex-shrink: 0;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.w-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.w-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.w-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.w-quiet {
+  border-color: var(--w-line-strong);
+  background: transparent;
+  color: var(--w-ink);
+}
+
+.w-quiet:hover:not(:disabled) {
+  background: var(--w-sunken);
+}
+
+.w-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.w-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--w-accent);
+}
+
+.w-note {
+  color: var(--w-ink-soft);
+  font-size: 0.93rem;
+}
+
+.w-note:empty {
+  display: none;
+}
+
+.w-badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px solid var(--w-line-strong);
+  border-radius: 6px;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.w-badge[data-state='demo'] {
+  border-color: var(--w-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.w-badge[data-state='live'] {
+  border-color: var(--w-good);
+  color: var(--w-good);
+}
+
+.w-error {
+  padding: 12px 16px;
+  border: 1px solid var(--w-bad);
+  border-inline-start-width: 6px;
+  border-radius: var(--w-radius);
+  background: var(--w-surface);
+  color: var(--w-ink);
+}
+
+.w-error:empty {
+  display: none;
+}
+
+/* Three dots while the model works. The words beside them carry the meaning. */
+.w-busy::after {
+  content: '...';
+  display: inline-block;
+  width: 1.2em;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+  animation: w-dots 1.2s steps(4, jump-none) infinite;
+}
+
+@keyframes w-dots {
+  from {
+    width: 0;
+  }
+  to {
+    width: 1.2em;
+  }
+}
+
+.w-key {
+  margin-top: 32px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.w-key summary {
+  min-height: 48px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.w-key form {
+  padding: 4px 18px 18px;
+}
+
+.w-key .w-row {
+  margin-bottom: 12px;
+}
+
+.w-table {
+  margin-bottom: 1em;
+  overflow-x: auto;
+}
+
+.w-table table {
+  border-collapse: collapse;
+}
+
+.w-table th,
+.w-table td {
+  padding: 6px 12px;
+  border: 1px solid var(--w-line);
+  text-align: start;
+  overflow-wrap: normal;
+}
+
+.w-hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

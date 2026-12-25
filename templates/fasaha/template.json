@@ -1,0 +1,54 @@
+{
+  "id": "fasaha",
+  "color": "#9b2c3f",
+  "name": { "ar": "مدرّب الإلقاء", "en": "Speaking coach" },
+  "summary": {
+    "ar": "تتكلم دقيقة واحدة، فيقيس التطبيق وقفاتك وثبات صوتك، ثم يعطيك المدرّب ملاحظة صادقة وتمريناً قصيراً.",
+    "en": "Speak for a minute. The app measures your pauses and how steady your voice is, then the coach gives honest notes and a short drill."
+  },
+  "level": 2,
+  "uses": ["voice", "json", "speech"],
+  "inspiredBy": "fasaha",
+  "teaches": {
+    "ar": ["تسجيل الصوت وتحويله إلى ملف يقبله النموذج", "القياس بالكود والشرح بالذكاء الاصطناعي", "منع النموذج من اختراع الأرقام"],
+    "en": ["Recording sound and turning it into a file the model accepts", "Measuring with code, explaining with AI", "Keeping the model from inventing numbers"]
+  },
+  "fields": [
+    {
+      "id": "goal",
+      "type": "textarea",
+      "maxLength": 300,
+      "label": { "ar": "ما هدف المتدرب؟", "en": "What is the speaker's goal?" },
+      "help": { "ar": "يراعي المدرّب هذا الهدف في ملاحظاته.", "en": "The coach keeps this goal in mind." },
+      "default": {
+        "ar": "أريد أن أتكلم بوضوح وثقة أمام زملائي في العمل.",
+        "en": "I want to speak clearly and with confidence in front of my colleagues."
+      }
+    },
+    {
+      "id": "dialect",
+      "type": "select",
+      "label": { "ar": "بأي أسلوب تُكتب النسخة الأقوى؟", "en": "How should the stronger version sound?" },
+      "help": {
+        "ar": "اللهجة ليست خطأ. اختر الفصحى فقط إذا كان الهدف خطاباً رسمياً.",
+        "en": "A dialect is not a mistake. Choose the formal style only for formal speeches."
+      },
+      "default": "own",
+      "options": [
+        { "value": "own", "label": { "ar": "بلهجة المتكلم نفسها", "en": "In the speaker's own everyday style" } },
+        { "value": "standard", "label": { "ar": "بالعربية الفصحى", "en": "In a formal, standard style" } }
+      ]
+    },
+    {
+      "id": "topics",
+      "type": "textarea",
+      "maxLength": 1200,
+      "label": { "ar": "مواضيع التدريب", "en": "Practice topics" },
+      "help": { "ar": "موضوع واحد في كل سطر، ستة على الأكثر.", "en": "One topic on each line, six at most." },
+      "default": {
+        "ar": "عرّف بنفسك وبعملك في نصف دقيقة.\nاحكِ عن يوم تعلمت فيه شيئاً غيّر رأيك.\nأقنع صديقاً بقراءة كتاب تحبه.\nاشرح فكرة صعبة لشخص يسمع بها لأول مرة.",
+        "en": "Introduce yourself and your work in half a minute.\nTell us about a day that changed your mind.\nConvince a friend to read a book you love.\nExplain a hard idea to someone who has never heard of it."
+      }
+    }
+  ]
+}

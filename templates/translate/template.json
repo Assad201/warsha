@@ -1,0 +1,62 @@
+{
+  "id": "translate",
+  "color": "#1f5a8a",
+  "name": { "ar": "مترجم يحفظ النبرة", "en": "Translator that keeps the tone" },
+  "summary": {
+    "ar": "يترجم إلى لغات ولهجات عربية، ويحافظ على نبرة الكلام، ويقسم النص الطويل إلى أجزاء.",
+    "en": "Translates into languages and Arabic dialects, keeps the tone of the text, and splits long texts into parts."
+  },
+  "level": 1,
+  "uses": ["text", "stream", "json"],
+  "inspiredBy": null,
+  "teaches": {
+    "ar": ["عرض الترجمة أثناء كتابتها", "تقسيم النص الطويل دون أن يضيع السياق", "إكمال العمل من حيث توقف"],
+    "en": ["Showing a translation while it is written", "Splitting a long text without losing the thread", "Continuing from where the work stopped"]
+  },
+  "fields": [
+    {
+      "id": "target",
+      "type": "select",
+      "label": { "ar": "اللغة المختارة عند الفتح", "en": "Language chosen at the start" },
+      "help": { "ar": "يستطيع المستخدم تغييرها داخل التطبيق.", "en": "People can change it inside the app." },
+      "default": "english",
+      "options": [
+        { "value": "standard", "label": { "ar": "العربية الفصحى", "en": "Standard Arabic" } },
+        { "value": "simple", "label": { "ar": "عربية مبسطة", "en": "Simple Arabic" } },
+        { "value": "gulf", "label": { "ar": "اللهجة الخليجية", "en": "Gulf Arabic" } },
+        { "value": "egyptian", "label": { "ar": "اللهجة المصرية", "en": "Egyptian Arabic" } },
+        { "value": "levantine", "label": { "ar": "اللهجة الشامية", "en": "Levantine Arabic" } },
+        { "value": "english", "label": { "ar": "الإنجليزية", "en": "English" } },
+        { "value": "french", "label": { "ar": "الفرنسية", "en": "French" } },
+        { "value": "spanish", "label": { "ar": "الإسبانية", "en": "Spanish" } },
+        { "value": "turkish", "label": { "ar": "التركية", "en": "Turkish" } },
+        { "value": "urdu", "label": { "ar": "الأردية", "en": "Urdu" } },
+        { "value": "hindi", "label": { "ar": "الهندية", "en": "Hindi" } }
+      ]
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": { "ar": "النبرة المختارة عند الفتح", "en": "Tone chosen at the start" },
+      "default": "same",
+      "options": [
+        { "value": "same", "label": { "ar": "مثل الأصل", "en": "Like the original" } },
+        { "value": "formal", "label": { "ar": "رسمية", "en": "Formal" } },
+        { "value": "friendly", "label": { "ar": "ودودة", "en": "Friendly" } },
+        { "value": "direct", "label": { "ar": "مختصرة ومباشرة", "en": "Short and direct" } },
+        { "value": "persuasive", "label": { "ar": "مقنعة", "en": "Persuasive" } }
+      ]
+    },
+    {
+      "id": "keep",
+      "type": "textarea",
+      "maxLength": 600,
+      "label": { "ar": "كلمات تبقى كما هي", "en": "Words to leave as they are" },
+      "help": {
+        "ar": "أسماء ومصطلحات لا تريد ترجمتها، كل واحدة في سطر.",
+        "en": "Names and terms that should not be translated, one on each line."
+      },
+      "default": { "ar": "Gemini", "en": "Gemini" }
+    }
+  ]
+}

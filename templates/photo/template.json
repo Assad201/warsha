@@ -1,0 +1,55 @@
+{
+  "id": "photo",
+  "color": "#a13a22",
+  "name": { "ar": "اسأل الصورة", "en": "Ask a photo" },
+  "summary": {
+    "ar": "اختر صورة ليشرحها لك النموذج، أو يقرأ ما كُتب فيها، أو يجيب عن سؤالك عنها.",
+    "en": "Pick a photo and the model explains it, reads the text in it, or answers your question about it."
+  },
+  "level": 1,
+  "uses": ["image", "text", "stream"],
+  "inspiredBy": null,
+  "teaches": {
+    "ar": ["إرسال صورة مع السؤال", "تصغير الصورة قبل إرسالها", "إخبار الناس أين تذهب صورهم"],
+    "en": ["Sending a photo with a question", "Shrinking a photo before sending it", "Telling people where their photos go"]
+  },
+  "fields": [
+    {
+      "id": "audience",
+      "type": "textarea",
+      "maxLength": 500,
+      "label": { "ar": "كيف يشرح؟", "en": "How should it explain?" },
+      "help": {
+        "ar": "اكتب لمن يشرح وبأي أسلوب. مثلاً: لسائح، أو لمن لا يرى الصورة.",
+        "en": "Say who it explains to and in what style. For example: a tourist, or someone who cannot see the photo."
+      },
+      "default": {
+        "ar": "اشرح بكلمات سهلة لشخص يرى هذا الشيء لأول مرة. ابدأ بالأهم.",
+        "en": "Explain in easy words to someone who sees this thing for the first time. Start with what matters most."
+      }
+    },
+    {
+      "id": "questions",
+      "type": "textarea",
+      "maxLength": 400,
+      "label": { "ar": "أسئلة جاهزة", "en": "Ready questions" },
+      "help": { "ar": "سؤال في كل سطر. تظهر كأزرار بعد أول إجابة.", "en": "One question per line. They appear as buttons after the first answer." },
+      "default": {
+        "ar": "ما أهم شيء في الصورة؟\nما الذي لست متأكداً منه؟\nلخّصها في جملة واحدة",
+        "en": "What matters most in this photo?\nWhat are you not sure about?\nSum it up in one sentence"
+      }
+    },
+    {
+      "id": "maxSide",
+      "type": "select",
+      "label": { "ar": "أكبر ضلع للصورة المرسلة", "en": "Longest side of the photo that is sent" },
+      "help": { "ar": "الأصغر أسرع في الإرسال. الأكبر أوضح للنصوص الصغيرة.", "en": "Smaller is faster to send. Larger is clearer for small print." },
+      "default": "1280",
+      "options": [
+        { "value": "768", "label": { "ar": "768 نقطة، الأسرع", "en": "768 pixels, fastest" } },
+        { "value": "1280", "label": { "ar": "1280 نقطة، متوازن", "en": "1280 pixels, balanced" } },
+        { "value": "2048", "label": { "ar": "2048 نقطة، للنصوص الصغيرة", "en": "2048 pixels, for small print" } }
+      ]
+    }
+  ]
+}

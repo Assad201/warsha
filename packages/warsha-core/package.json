@@ -1,0 +1,29 @@
+{
+  "name": "warsha-core",
+  "version": "0.1.0",
+  "description": "One readable file that calls the free Gemini API and handles the usual failures. No dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "main": "./src/warsha.js",
+  "types": "./warsha.d.ts",
+  "exports": {
+    ".": { "types": "./warsha.d.ts", "default": "./src/warsha.js" },
+    "./bundle": { "types": "./bundle.d.ts", "default": "./src/bundle.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "warsha.d.ts", "bundle.d.ts"],
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Assad201/warsha.git",
+    "directory": "packages/warsha-core"
+  },
+  "homepage": "https://assad201.github.io/warsha/",
+  "bugs": "https://github.com/Assad201/warsha/issues",
+  "keywords": ["gemini", "ai", "beginners", "arabic", "education"],
+  "scripts": {
+    "prepack": "node -e \"fs.copyFileSync('../../LICENSE','LICENSE')\"",
+    "postpack": "node -e \"fs.rmSync('LICENSE',{force:true})\""
+  }
+}

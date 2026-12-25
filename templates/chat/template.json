@@ -1,0 +1,50 @@
+{
+  "id": "chat",
+  "color": "#0f766e",
+  "name": { "ar": "مساعد المحادثة", "en": "Chat assistant" },
+  "summary": {
+    "ar": "مساعد تحدد أنت شخصيته وما يعرفه، ويرد على أسئلة الناس.",
+    "en": "An assistant with a character and knowledge that you decide."
+  },
+  "level": 1,
+  "uses": ["text", "stream"],
+  "inspiredBy": null,
+  "teaches": {
+    "ar": ["كتابة تعليمات للنموذج", "عرض الرد أثناء كتابته", "تذكّر المحادثة"],
+    "en": ["Writing instructions for the model", "Showing a reply while it is written", "Remembering a conversation"]
+  },
+  "fields": [
+    {
+      "id": "persona",
+      "type": "textarea",
+      "maxLength": 600,
+      "label": { "ar": "من هو المساعد؟", "en": "Who is the assistant?" },
+      "help": { "ar": "اكتب دوره وطريقته في الكلام.", "en": "Describe its role and how it talks." },
+      "default": {
+        "ar": "أنت مساعد لطيف في مقهى صغير. تكلم ببساطة وباختصار.",
+        "en": "You are a friendly assistant in a small café. Speak simply and briefly."
+      }
+    },
+    {
+      "id": "facts",
+      "type": "textarea",
+      "maxLength": 3000,
+      "label": { "ar": "ماذا يعرف؟", "en": "What does it know?" },
+      "help": {
+        "ar": "اكتب المعلومات التي يجيب منها. إذا لم يجد الجواب فيها سيقول إنه لا يعرف.",
+        "en": "Write the facts it may answer from. If the answer is not there it will say so."
+      },
+      "default": {
+        "ar": "نفتح كل يوم من 7 صباحاً إلى 10 مساءً.\nالقهوة السوداء بريال واحد، واللاتيه بريال ونصف.\nلدينا إنترنت مجاني ومكان هادئ للدراسة.",
+        "en": "Open every day from 7 am to 10 pm.\nBlack coffee is 1 rial and a latte is 1.5 rials.\nFree internet and a quiet place to study."
+      }
+    },
+    {
+      "id": "welcome",
+      "type": "text",
+      "maxLength": 160,
+      "label": { "ar": "رسالة الترحيب", "en": "Welcome message" },
+      "default": { "ar": "أهلاً! كيف أساعدك اليوم؟", "en": "Hello! How can I help you today?" }
+    }
+  ]
+}

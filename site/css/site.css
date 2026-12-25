@@ -1,0 +1,645 @@
+/* The shell of the site and the parts that several pages share. Class names start with s-. */
+
+:root {
+  --s-board: #12372e;
+  --s-board-deep: #0c2922;
+  --s-on-board: #f1f7f4;
+  --s-on-board-soft: #b9cfc6;
+  --s-wide: 1160px;
+  --s-gap: clamp(16px, 4vw, 32px);
+  --s-bar-bottom: 0px;
+}
+
+/* On a dark page the panels are lighter than the page, so that they still read as panels. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --s-board: #1a4438;
+    --s-board-deep: #13352c;
+  }
+}
+
+:root[data-theme='dark'] {
+  --s-board: #1a4438;
+  --s-board-deep: #13352c;
+}
+
+html {
+  scroll-padding-top: 20px;
+}
+
+body {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 1.3rem + 2.7vw, 3.2rem);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 1.15rem + 1.4vw, 2.1rem);
+  line-height: 1.35;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+/* The code moves the focus here so that screen readers read it. These are not controls. */
+h1:focus,
+main:focus,
+[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.s-in,
+.s-pagehead,
+.s-plain {
+  width: 100%;
+  max-width: calc(var(--s-wide) + 2 * var(--s-gap));
+  margin-inline: auto;
+  padding-inline: var(--s-gap);
+}
+
+.s-plain {
+  padding-block: clamp(40px, 9vw, 96px);
+}
+
+.s-noscript {
+  padding: 24px;
+}
+
+.s-skip {
+  position: absolute;
+  z-index: 30;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  padding: 10px 18px;
+  border-radius: var(--w-radius);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  font-weight: 700;
+}
+
+.s-skip:not(:focus) {
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------- drawings */
+
+.d-self {
+  fill: currentColor;
+}
+.d-mark {
+  fill: var(--d-mark, var(--w-marker));
+}
+.d-cut {
+  fill: var(--d-cut, var(--w-surface));
+}
+.d-frame {
+  fill: var(--w-surface);
+}
+.d-ink {
+  fill: var(--w-ink);
+}
+.d-soft {
+  fill: var(--w-line);
+}
+.d-line {
+  fill: var(--w-line-strong);
+}
+.d-white {
+  fill: #ffffff;
+}
+.d-board {
+  fill: var(--s-board);
+}
+.d-edge {
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 3;
+}
+.d-path {
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 6;
+}
+.d-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.9;
+  stroke-linecap: square;
+}
+
+/* Drawings of apps face the reading direction. */
+[dir='rtl'] .d-flip {
+  transform: scaleX(-1);
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+}
+
+.s-icon {
+  flex: none;
+}
+
+[dir='rtl'] .s-icon-arrow {
+  transform: scaleX(-1);
+}
+
+.s-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.s-header {
+  border-bottom: 4px solid var(--w-ink);
+}
+
+.s-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  max-width: calc(var(--s-wide) + 2 * var(--s-gap));
+  margin-inline: auto;
+  padding: 8px var(--s-gap);
+}
+
+.s-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--w-ink);
+  text-decoration: none;
+}
+
+.s-wordmark {
+  width: 74px;
+  height: auto;
+  color: currentColor;
+}
+
+.s-brand-latin {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--w-line-strong);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.s-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.s-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--w-radius);
+  background: none;
+  color: var(--w-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.s-tool:hover {
+  background: var(--w-sunken);
+}
+
+.s-tool-icon {
+  display: inline-flex;
+}
+
+.s-key {
+  border-color: var(--w-line-strong);
+}
+
+.s-key[data-state='demo'] {
+  border-color: var(--w-on-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  --d-cut: var(--w-marker);
+}
+
+.s-key[data-state='live'] {
+  border-color: var(--w-good);
+  color: var(--w-good);
+}
+
+.s-nav {
+  display: flex;
+  gap: 2px;
+}
+
+.s-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.s-nav a:hover {
+  background: var(--w-sunken);
+}
+
+.s-nav a[aria-current] {
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  --d-mark: #ffffff;
+  --d-cut: var(--w-marker);
+}
+
+.s-nav-short {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .s-bar {
+    flex-wrap: nowrap;
+  }
+  .s-nav {
+    order: 1;
+    margin-inline-start: 12px;
+  }
+  .s-tools {
+    order: 2;
+  }
+  .s-nav a {
+    padding-inline: 10px;
+  }
+  .s-nav .s-icon {
+    display: none;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+  .s-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .s-nav a {
+    padding-inline: 8px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .s-nav .s-icon {
+    display: none;
+  }
+}
+
+/* On a phone all seven pages stay in reach of the thumb. Nothing is hidden behind a menu. */
+@media (max-width: 760px) {
+  :root {
+    --s-bar-bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+  html {
+    scroll-padding-bottom: calc(var(--s-bar-bottom) + 12px);
+  }
+  .s-nav {
+    position: fixed;
+    z-index: 20;
+    inset-block-end: 0;
+    inset-inline: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
+    border-top: 3px solid var(--w-ink);
+    background: var(--w-surface);
+  }
+  .s-nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 51px;
+    padding: 3px 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .s-nav-long {
+    display: none;
+  }
+  .s-nav-short {
+    display: inline;
+  }
+  .s-brand-latin {
+    display: none;
+  }
+  .s-bar {
+    gap: 4px 8px;
+    padding-block: 5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .s-bar {
+    padding-inline: 14px;
+  }
+  .s-tools {
+    gap: 0;
+  }
+  .s-wordmark {
+    width: 66px;
+  }
+  .s-tool {
+    padding-inline: 6px;
+    font-size: 0.86rem;
+  }
+  .s-key {
+    gap: 5px;
+  }
+}
+
+/* ------------------------------------------------------------------ dialog */
+
+.s-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 3px solid var(--w-ink);
+  border-radius: 14px;
+  background: var(--w-bg);
+  color: var(--w-ink);
+}
+
+.s-dialog::backdrop {
+  background: rgb(6 20 16 / 72%);
+}
+
+.s-dialog-box {
+  padding: 20px;
+}
+
+.s-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.s-dialog-head h2 {
+  margin: 0;
+}
+
+.s-dialog .w-key {
+  margin: 0 0 16px;
+}
+
+.s-dialog-box > p:last-child {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ shared parts */
+
+.s-pagehead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  padding-block: clamp(28px, 5vw, 60px) clamp(20px, 3vw, 36px);
+}
+
+.s-pagehead h1 {
+  margin-bottom: 0.3em;
+}
+
+.s-lead {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--w-ink-soft);
+  font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem);
+}
+
+.s-pagehead > svg {
+  width: clamp(120px, 22vw, 260px);
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .s-pagehead > svg {
+    display: none;
+  }
+  .s-pagehead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A hand-drawn marker line under a few words. */
+.s-marked {
+  box-shadow: inset 0 -0.42em 0 var(--w-marker);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .s-marked {
+    box-shadow: inset 0 -0.14em 0 var(--w-marker);
+  }
+}
+
+:root[data-theme='dark'] .s-marked {
+  box-shadow: inset 0 -0.14em 0 var(--w-marker);
+}
+
+.s-btn-paper {
+  border-color: var(--s-on-board);
+  background: var(--s-on-board);
+  color: #14241f;
+}
+
+.s-btn-marker {
+  border-color: var(--w-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  --d-mark: #ffffff;
+}
+
+.s-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Apps stand on a shelf. There is no gap between columns, so the shelf is one long board. */
+.s-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The two rows are shared by all the apps in a line, so that the board is straight. */
+.s-shelf > li {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  padding-bottom: 44px;
+}
+
+.s-shelf-stand {
+  align-content: end;
+  padding: 0 24px;
+  border-bottom: 14px solid var(--s-shelf, var(--w-ink));
+}
+
+.s-shelf-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 24px 0;
+}
+
+.s-shelf-label h3,
+.s-shelf-label h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.s-shelf-label h3 a,
+.s-shelf-label h2 a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.s-shelf-label p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.s-shelf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* A section on the dark wall of the workshop. */
+.s-wall {
+  background: var(--s-board);
+  color: var(--s-on-board);
+  --s-shelf: var(--s-on-board);
+  --d-cut: var(--s-board);
+}
+
+.s-wall a {
+  text-decoration-color: var(--w-marker);
+}
+
+.s-wall .w-btn {
+  border-color: var(--w-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.s-wall .w-quiet {
+  border-color: var(--s-on-board-soft);
+  background: transparent;
+  color: var(--s-on-board);
+}
+
+.s-wall .w-quiet:hover:not(:disabled) {
+  background: var(--s-board-deep);
+}
+
+.s-wall :focus-visible {
+  box-shadow: 0 0 0 2px var(--s-board-deep);
+}
+
+/* ------------------------------------------------------------------ footer */
+
+.s-footer {
+  padding-bottom: var(--s-bar-bottom);
+  background: var(--s-board);
+  color: var(--s-on-board);
+}
+
+.s-footer :focus-visible {
+  box-shadow: 0 0 0 2px var(--s-board-deep);
+}
+
+.s-footer-in {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr auto;
+  align-items: start;
+  gap: 28px 48px;
+  max-width: calc(var(--s-wide) + 2 * var(--s-gap));
+  margin-inline: auto;
+  padding: 44px var(--s-gap);
+}
+
+.s-wordmark-big {
+  width: 128px;
+  margin-bottom: 14px;
+}
+
+.s-footer p,
+.s-footer ul {
+  margin: 0;
+}
+
+.s-footer-facts {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.s-footer-facts li {
+  padding-inline-start: 16px;
+  border-inline-start: 4px solid var(--w-marker);
+}
+
+@media (max-width: 860px) {
+  .s-footer-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

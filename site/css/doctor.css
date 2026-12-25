@@ -1,0 +1,391 @@
+/* The key doctor: a form with a report beside it, a dark band for the message, and the list. */
+
+.doctor-check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: 32px clamp(28px, 5vw, 72px);
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+
+.doctor-check form > .w-btn {
+  margin-block: 6px 14px;
+}
+
+.doctor-check .w-label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.doctor-check form .w-note {
+  margin: 0;
+}
+
+/* The report is a sheet of paper on a clipboard. */
+.doctor-paper {
+  position: relative;
+  padding: 34px clamp(16px, 3vw, 28px) 12px;
+  border: 3px solid var(--w-ink);
+  border-radius: 12px;
+  background: var(--w-surface);
+}
+
+.doctor-paper::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  inset-inline: 0;
+  width: 116px;
+  height: 26px;
+  margin-inline: auto;
+  border: 3px solid var(--w-ink);
+  border-radius: 7px;
+  background: var(--w-marker);
+}
+
+.doctor-report {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doctor-report > li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 14px;
+}
+
+.doctor-report > li + li {
+  border-top: 1px solid var(--w-line-strong);
+}
+
+.doctor-report strong {
+  display: inline-block;
+  padding-top: 7px;
+}
+
+.doctor-report > li > div > p {
+  margin: 2px 0 8px;
+}
+
+.doctor-lamp {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: 10px;
+  color: var(--w-ink-soft);
+}
+
+[data-state='good'] > .doctor-lamp {
+  border-color: var(--w-good);
+  color: var(--w-good);
+}
+
+[data-state='bad'] > .doctor-lamp {
+  border-color: var(--w-bad);
+  color: var(--w-bad);
+}
+
+[data-state='wait'] > .doctor-lamp {
+  border-color: var(--w-on-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  --d-mark: #ffffff;
+}
+
+.doctor-models {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doctor-models li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  padding-block: 4px;
+}
+
+.doctor-models [data-can='yes'] .s-icon {
+  color: var(--w-good);
+}
+
+.doctor-models [data-can='no'] {
+  color: var(--w-ink-soft);
+}
+
+.doctor-models span {
+  font-size: 0.95rem;
+}
+
+.doctor-report blockquote {
+  margin: 8px 0;
+  padding: 6px 16px;
+  border-inline-start: 6px solid var(--w-marker);
+  font-size: 1.1rem;
+}
+
+.doctor-help ol {
+  margin-bottom: 0.6em;
+}
+
+.doctor-help > :last-child {
+  margin-bottom: 0;
+}
+
+.doctor-message {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.doctor-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------- the pasted message */
+
+.doctor-paste .s-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px clamp(28px, 5vw, 72px);
+  padding-block: clamp(40px, 6vw, 72px);
+}
+
+.doctor-paste label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.doctor-paste textarea {
+  min-height: 190px;
+  font-family: var(--w-mono);
+  font-size: 0.95rem;
+}
+
+.doctor-answer {
+  padding: 20px 24px;
+  border: 2px solid var(--s-on-board-soft);
+  border-radius: 12px;
+}
+
+.doctor-answer code {
+  background: var(--s-board-deep);
+}
+
+.doctor-quiet {
+  margin: 0 0 4px;
+  color: var(--s-on-board-soft);
+}
+
+.doctor-code {
+  margin-bottom: 8px;
+}
+
+.doctor-code code {
+  padding: 4px 12px;
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.doctor-answer .w-btn {
+  margin-top: 14px;
+}
+
+.doctor-answer .w-row {
+  margin-top: 0;
+}
+
+/* ------------------------------------------------------------- the finding */
+
+.doctor-finding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 28px clamp(28px, 5vw, 72px);
+  padding-block: clamp(40px, 6vw, 80px);
+}
+
+.doctor-finding p code {
+  white-space: nowrap;
+}
+
+.doctor-samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.doctor-samples pre {
+  margin: 0;
+  background: var(--w-surface);
+  font-size: 0.88rem;
+}
+
+.doctor-samples [data-side='bad'] pre {
+  border: 2px solid var(--w-bad);
+}
+
+.doctor-samples [data-side='good'] pre {
+  border: 2px solid var(--w-good);
+}
+
+.doctor-sample {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+[data-side='bad'] .doctor-sample {
+  color: var(--w-bad);
+}
+
+[data-side='good'] .doctor-sample {
+  color: var(--w-good);
+}
+
+/* ---------------------------------------------------------------- the list */
+
+.doctor-all {
+  padding-bottom: clamp(48px, 8vw, 104px);
+}
+
+.doctor-all-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: end;
+  gap: 12px 32px;
+  padding-bottom: 20px;
+  border-bottom: 4px solid var(--w-ink);
+}
+
+.doctor-all-head h2 {
+  margin: 0;
+}
+
+.doctor-all > p:empty {
+  display: none;
+}
+
+.doctor-all > p {
+  margin-top: 20px;
+}
+
+.doctor-all > section {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: 32px;
+  padding-top: 28px;
+}
+
+.doctor-all h3 {
+  grid-row: 1 / span 12;
+  margin: 0;
+  padding-top: 12px;
+}
+
+.doctor-all details {
+  grid-column: 2;
+  border-bottom: 1px solid var(--w-line-strong);
+}
+
+.doctor-all summary {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 4px 20px;
+  min-height: 56px;
+  padding: 12px 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.doctor-all summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A solid triangle that turns down when the entry opens. */
+.doctor-all summary::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: var(--w-ink);
+  clip-path: polygon(0 20%, 100% 20%, 50% 90%);
+}
+
+.doctor-all [open] > summary::after {
+  transform: scaleY(-1);
+}
+
+.doctor-all summary:hover {
+  background: var(--w-surface);
+}
+
+.doctor-name code {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.doctor-name small {
+  display: block;
+  color: var(--w-ink-soft);
+  font-family: var(--w-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+[dir='rtl'] .doctor-name small {
+  text-align: right;
+}
+
+.doctor-all [open] .doctor-help {
+  margin: 4px 8px 20px;
+  padding: 4px 20px;
+  border-inline-start: 6px solid var(--w-marker);
+}
+
+.doctor-all .doctor-help .doctor-message {
+  display: none; /* the summary says it already */
+}
+
+@media (max-width: 900px) {
+  .doctor-check,
+  .doctor-paste .s-in,
+  .doctor-finding,
+  .doctor-all-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doctor-all > section {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .doctor-samples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doctor-paste textarea {
+    min-height: 130px;
+  }
+  .doctor-all summary {
+    grid-template-columns: minmax(0, 1fr) 20px;
+  }
+  .doctor-all summary > span:last-of-type {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .doctor-all summary::after {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

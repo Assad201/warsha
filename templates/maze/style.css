@@ -1,0 +1,611 @@
+/* The stage is a dark room in both themes, so it brings its own colours. */
+.maze-stage {
+  --w-surface: #14241f;
+  --w-sunken: #0a1310;
+  --w-ink: #f2f6f3;
+  --w-ink-soft: #b9c8c1;
+  --w-line: #3b5048;
+  --w-line-strong: #8ba097;
+  position: relative;
+  height: min(100svh, 820px);
+  min-height: 600px;
+  overflow: hidden;
+  background: #0a1310;
+  color: var(--w-ink);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* While playing, the stage covers the whole window and the page behind it stays still. */
+.maze-full,
+.maze-full body {
+  overflow: hidden;
+}
+
+.maze-full .maze-stage {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  height: 100dvh;
+  min-height: 0;
+  touch-action: none;
+}
+
+.maze-view,
+.maze-fade,
+.maze-hud,
+.maze-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.maze-fade {
+  background: #050908;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease-out;
+}
+
+.maze-fade.maze-dark {
+  opacity: 1;
+}
+
+/* Title screen: a yellow door sign, with the menu hanging below it. */
+.maze-panel {
+  display: grid;
+  align-items: center;
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow-y: auto;
+}
+
+.maze-title {
+  width: min(100%, 430px);
+  margin-inline: auto;
+}
+
+@media (min-width: 800px) {
+  .maze-title {
+    margin-inline: 7vw auto;
+  }
+}
+
+.maze-sign {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline-start: 20px;
+  margin-bottom: 14px;
+  padding: 12px 22px 12px;
+  border-radius: 6px;
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+/* The two rods that hold the sign. */
+.maze-sign::before,
+.maze-sign::after {
+  position: absolute;
+  inset-block-start: 100%;
+  width: 6px;
+  height: 14px;
+  background: var(--w-marker);
+  content: '';
+}
+
+.maze-sign::before {
+  inset-inline-start: 24px;
+}
+
+.maze-sign::after {
+  inset-inline-end: 24px;
+}
+
+.maze-sign h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.maze-look-name {
+  display: block;
+  font-weight: 600;
+}
+
+.maze-menu,
+.maze-dialog {
+  padding: 20px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.maze-menu {
+  display: grid;
+  gap: 14px;
+}
+
+.maze-intro {
+  margin: 0;
+}
+
+.maze-play {
+  flex: 1;
+  border-color: var(--w-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  font-size: 1.2rem;
+}
+
+.maze-levels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.maze-choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.maze-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.maze-choice span {
+  display: grid;
+  min-height: 46px;
+  place-items: center;
+  border: 2px solid var(--w-line-strong);
+  border-radius: var(--w-radius);
+  font-weight: 600;
+}
+
+.maze-choice input:checked + span {
+  border-color: var(--w-ink);
+  background: var(--w-ink);
+  color: #14241f;
+}
+
+.maze-choice input:focus-visible + span {
+  outline: 3px solid var(--w-marker);
+  outline-offset: 2px;
+}
+
+.maze-menu .w-check input {
+  accent-color: var(--w-marker);
+}
+
+.maze-more {
+  border-top: 1px solid var(--w-line);
+}
+
+.maze-more + .maze-more {
+  margin-top: -14px;
+}
+
+.maze-more summary {
+  min-height: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.maze-more ul {
+  margin: 0;
+  padding-bottom: 8px;
+}
+
+.maze-more .w-note {
+  margin: 6px 0 0;
+}
+
+/* Pause and end. */
+.maze-stage[data-mode='paused'] .maze-panel,
+.maze-stage[data-mode='ended'] .maze-panel {
+  place-items: center;
+  background: rgb(5 9 8 / 0.72);
+}
+
+.maze-dialog {
+  width: min(100%, 420px);
+}
+
+.maze-dialog h2 {
+  font-size: 1.9rem;
+}
+
+.maze-dialog .w-btn:not(.w-quiet) {
+  border-color: var(--w-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.maze-facts {
+  display: grid;
+  gap: 0;
+  margin: 0 0 16px;
+}
+
+.maze-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--w-line);
+}
+
+.maze-facts dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.maze-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 16px 0 0;
+  color: var(--w-ink-soft);
+}
+
+.maze-code code {
+  color: var(--w-ink);
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+/* What lies on top of the picture while playing. */
+.maze-hud {
+  pointer-events: none;
+}
+
+.maze-hud button {
+  pointer-events: auto;
+}
+
+.maze-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+}
+
+.maze-space {
+  flex: 1;
+}
+
+.maze-count,
+.maze-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 10px;
+  border: 1px solid var(--w-line);
+  border-radius: var(--w-radius);
+  background: var(--w-surface);
+  color: var(--w-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.maze-count b {
+  direction: ltr;
+  white-space: nowrap;
+}
+
+.maze-count svg {
+  color: var(--w-marker);
+}
+
+.maze-tool {
+  cursor: pointer;
+}
+
+.maze-tool:hover:not(:disabled) {
+  border-color: var(--w-ink);
+}
+
+.maze-tool:disabled {
+  color: var(--w-ink-soft);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.maze-tool[aria-pressed='false'] {
+  color: var(--w-ink-soft);
+}
+
+.maze-hud svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maze-under {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+}
+
+.maze-map {
+  width: clamp(92px, 24vmin, 160px);
+  height: auto;
+  border: 1px solid var(--w-line);
+  border-radius: 6px;
+}
+
+.maze-message,
+.maze-note,
+.maze-gaze {
+  position: absolute;
+  inset-inline: 0;
+  width: fit-content;
+  max-width: min(92%, 520px);
+  margin: 0 auto;
+  padding: 8px 16px;
+  border-radius: var(--w-radius);
+  text-align: center;
+}
+
+.maze-message {
+  inset-block-end: 130px;
+  border: 1px solid var(--w-line);
+  background: var(--w-surface);
+}
+
+.maze-stage:focus-visible {
+  outline: none; /* it is the whole window, a frame around it says nothing */
+  box-shadow: none;
+}
+
+.maze-message:empty,
+.maze-note:empty {
+  display: none;
+}
+
+/* A note is paper, in both themes. */
+.maze-note {
+  inset-block-end: max(28px, env(safe-area-inset-bottom));
+  padding: 14px 20px;
+  border-block-start: 8px solid var(--w-marker);
+  border-radius: 3px;
+  background: #f6f1e2;
+  color: #14241f;
+  font-weight: 600;
+}
+
+.maze-note:not(:empty) ~ .maze-pad,
+.maze-note:not(:empty) ~ .maze-look {
+  opacity: 0;
+}
+
+.maze-gaze {
+  inset-block-start: 74px;
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--w-line);
+  background: var(--w-surface);
+}
+
+.maze-gaze-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--w-line);
+}
+
+.maze-gaze-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--w-marker);
+}
+
+/* Something is moving on this side. */
+.maze-cue {
+  position: absolute;
+  inset-block: 26% 26%;
+  width: 10px;
+  background: #ff8a70;
+  opacity: 0;
+}
+
+.maze-cue-first {
+  inset-inline-start: 0;
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+}
+
+.maze-cue-last {
+  inset-inline-end: 0;
+  border-start-start-radius: 10px;
+  border-end-start-radius: 10px;
+}
+
+.maze-pad,
+.maze-look {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  /* Above both thumbs. */
+  .maze-message {
+    inset-block: 176px auto;
+  }
+
+  .maze-pad {
+    position: absolute;
+    inset-block-end: max(28px, env(safe-area-inset-bottom));
+    inset-inline-start: max(22px, env(safe-area-inset-left));
+    display: grid;
+    width: 120px;
+    height: 120px;
+    place-items: center;
+    border: 2px solid rgb(242 246 243 / 0.65);
+    border-radius: 50%;
+    background: rgb(20 36 31 / 0.45);
+  }
+
+  .maze-knob {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f2f6f3;
+  }
+
+  .maze-look {
+    position: absolute;
+    inset-block-end: max(64px, env(safe-area-inset-bottom));
+    inset-inline-end: max(14px, env(safe-area-inset-right));
+    display: block;
+    max-width: 38%;
+    padding: 8px 14px;
+    border-radius: var(--w-radius);
+    background: var(--w-surface);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .maze-look[hidden] {
+    display: none;
+  }
+}
+
+/* A phone on its side is only about 375px tall. */
+@media (max-height: 480px) {
+  .maze-stage {
+    min-height: 0;
+    height: auto;
+    display: grid;
+  }
+
+  .maze-stage[data-mode='title'] .maze-panel {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .maze-stage[data-mode='title'] .maze-title {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    width: 100%;
+    gap: 16px;
+    align-items: center;
+    margin-inline: 0;
+  }
+
+  .maze-sign::before,
+  .maze-sign::after {
+    display: none;
+  }
+
+  .maze-sign h1 {
+    font-size: 1.7rem;
+  }
+
+  .maze-message {
+    inset-block: auto 16px;
+    max-width: 44%;
+  }
+
+  .maze-note {
+    max-width: 50%;
+    inset-block-end: 12px;
+  }
+
+  /* There is no room for both. What is on the wall is more interesting. */
+  .maze-hud:has(.maze-note:not(:empty)) .maze-message {
+    display: none;
+  }
+
+  .maze-dialog {
+    width: min(100%, 560px);
+  }
+
+  .maze-dialog .w-stack {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+/* Under the stage: the designer. */
+.maze-below {
+  padding-top: 32px;
+}
+
+.maze-result:empty {
+  display: none;
+}
+
+.maze-result {
+  margin-block: 8px 24px;
+}
+
+.maze-result h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.maze-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+  border-radius: var(--w-radius);
+  background: #0a1310;
+}
+
+.maze-colors {
+  display: flex;
+  margin-block: 12px;
+  overflow: hidden;
+  border: 1px solid var(--w-line);
+  border-radius: 6px;
+}
+
+.maze-colors span {
+  flex: 1;
+  height: 22px;
+}
+
+.maze-story li {
+  margin-bottom: 4px;
+}
+
+.maze-ready {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.maze-theme[aria-pressed='true'] {
+  border-color: var(--w-ink);
+  box-shadow: inset 0 0 0 1px var(--w-ink);
+}
+
+.maze-chip {
+  width: 22px;
+  height: 22px;
+  border: 5px solid;
+  border-radius: 50%;
+}

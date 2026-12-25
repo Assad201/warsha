@@ -1,0 +1,48 @@
+{
+  "id": "planner",
+  "color": "#1f5a96",
+  "name": { "ar": "خطة الأسبوع", "en": "Week planner" },
+  "summary": {
+    "ar": "اكتب هدفك واختر أيامك، وتحصل على خطة أسبوع تتابعها يوماً بيوم وتضعها في تقويمك.",
+    "en": "Write a goal and pick your days, and get a week you can tick off and put in your calendar."
+  },
+  "level": 2,
+  "uses": ["json", "offline"],
+  "inspiredBy": "coach",
+  "teaches": {
+    "ar": ["طلب رد له شكل ثابت", "إصلاح أخطاء النموذج بالكود", "حفظ التقدم في المتصفح", "إنشاء ملف تقويم"],
+    "en": ["Asking for an answer with a fixed shape", "Repairing the model's mistakes in code", "Saving progress in the browser", "Making a calendar file"]
+  },
+  "fields": [
+    {
+      "id": "coach",
+      "type": "textarea",
+      "maxLength": 500,
+      "label": { "ar": "كيف يخطط؟", "en": "How should it plan?" },
+      "help": { "ar": "اكتب أسلوب المدرب وما يهتم به.", "en": "Describe the coach's style and what it cares about." },
+      "default": {
+        "ar": "مدرب هادئ يحب الخطوات الصغيرة الواضحة، وينهي كل يوم بشيء يمكن رؤيته أو تجربته.",
+        "en": "A calm coach who likes small, clear steps and ends each day with something you can see or try."
+      }
+    },
+    {
+      "id": "goal",
+      "type": "text",
+      "maxLength": 160,
+      "label": { "ar": "مثال على هدف", "en": "Example goal" },
+      "help": { "ar": "يظهر داخل مربع الهدف كمثال.", "en": "Shown inside the goal box as an example." },
+      "default": { "ar": "أتعلم أساسيات التصوير بالهاتف", "en": "Learn the basics of phone photography" }
+    },
+    {
+      "id": "weekStart",
+      "type": "select",
+      "label": { "ar": "أول يوم في الأسبوع", "en": "First day of the week" },
+      "default": "0",
+      "options": [
+        { "value": "0", "label": { "ar": "الأحد", "en": "Sunday" } },
+        { "value": "1", "label": { "ar": "الاثنين", "en": "Monday" } },
+        { "value": "6", "label": { "ar": "السبت", "en": "Saturday" } }
+      ]
+    }
+  ]
+}

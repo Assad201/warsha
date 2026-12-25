@@ -1,0 +1,28 @@
+name: تصحيح درس / Lesson fix
+description: جملة غير واضحة، أو معلومة قديمة، أو خطأ في اللغة. An unclear sentence, an old fact or a language mistake.
+labels: [documentation]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: أي درس أو صفحة؟ / Which lesson or page?
+      placeholder: https://assad201.github.io/warsha/#/learn
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: النص الحالي / The text now
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: ما اقتراحك؟ أو ما الذي لم تفهمه؟ / What do you suggest, or what was unclear?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: رابط المصدر إذا كانت المعلومة قديمة / A link to the source, if a fact is out of date
+      placeholder: https://ai.google.dev/gemini-api/docs/

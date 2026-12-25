@@ -1,0 +1,42 @@
+.chat-talk {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 40vh;
+  margin-bottom: 16px;
+}
+
+.chat-bubble {
+  max-width: min(85%, 560px);
+  padding: 10px 16px;
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.chat-bubble > :last-child {
+  margin-bottom: 0;
+}
+
+.chat-user {
+  align-self: flex-end;
+  border-color: var(--w-accent);
+  background: var(--w-accent);
+  color: var(--w-on-accent);
+  white-space: pre-wrap;
+}
+
+.chat-model {
+  align-self: flex-start;
+}
+
+.chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.chat-form textarea {
+  min-height: 52px;
+}

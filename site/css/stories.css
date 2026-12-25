@@ -1,0 +1,246 @@
+/* The four projects, and the page of one project. */
+
+.story-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-wall {
+  fill: var(--s-board);
+}
+.story-chalk {
+  fill: var(--s-on-board);
+}
+.story-steel {
+  fill: #8fa39b;
+}
+.story-hollow {
+  fill-rule: evenodd;
+}
+
+.story-kind {
+  margin: 0;
+  color: var(--w-ink-soft);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------- all of them */
+
+.story-all {
+  padding-bottom: clamp(48px, 8vw, 104px);
+}
+
+.story-all article {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 24px clamp(28px, 5vw, 72px);
+  padding-block: clamp(28px, 5vw, 56px);
+  border-top: 4px solid var(--w-ink);
+}
+
+.story-all article:nth-child(even) {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+
+.story-all article:nth-child(even) .story-art {
+  order: 2;
+}
+
+.story-all h2 {
+  margin-bottom: 0.2em;
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+}
+
+.story-peek {
+  padding: 0;
+  list-style: none;
+}
+
+.story-peek li {
+  padding: 4px 14px;
+  border-inline-start: 6px solid var(--w-marker);
+}
+
+.story-peek li + li {
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------- one story */
+
+.story-top .s-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(28px, 5vw, 72px);
+  padding-block: clamp(20px, 4vw, 48px);
+}
+
+.story-top h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 1.8rem + 4vw, 5rem);
+}
+
+.story-top .story-kind {
+  margin-bottom: 14px;
+  color: var(--w-marker);
+}
+
+.story-top .story-art {
+  --s-board: var(--s-board-deep);
+}
+
+.story-back {
+  margin: 0;
+}
+
+.story-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.story-summary {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.story-screens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 32px;
+  padding-block: 28px;
+}
+
+.story-screens h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.story-screens ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each screen is a small window with a title bar. */
+.story-screens li {
+  padding: 6px 14px 5px;
+  border: 2px solid var(--w-ink);
+  border-top-width: 9px;
+  border-radius: 6px;
+  background: var(--w-surface);
+  font-size: 0.97rem;
+  font-weight: 600;
+}
+
+.story-lessons {
+  padding-top: 24px;
+}
+
+.story-lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 12px clamp(20px, 3vw, 40px);
+  padding-block: 26px;
+  border-top: 2px solid var(--w-ink);
+}
+
+.story-lesson h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.story-lesson p {
+  margin: 0;
+}
+
+.story-lesson .story-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.story-broke .story-label {
+  color: var(--w-bad);
+}
+
+.story-fixed .story-label {
+  color: var(--w-good);
+}
+
+.story-lesson .story-copy {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.story-end {
+  padding-block: 24px clamp(48px, 8vw, 104px);
+}
+
+.story-template {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px 24px;
+  border: 3px solid var(--w-ink);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.story-template p {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.story-next {
+  margin: 24px 0 0;
+  font-size: 1.15rem;
+}
+
+.story-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .story-lesson {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .story-lesson h3 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .story-all article,
+  .story-all article:nth-child(even),
+  .story-top .s-in,
+  .story-lesson {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story-all article:nth-child(even) .story-art {
+    order: 0;
+  }
+  .story-top .story-art {
+    display: none;
+  }
+}

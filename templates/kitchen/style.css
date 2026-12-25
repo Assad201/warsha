@@ -1,0 +1,404 @@
+.kitchen-app {
+  max-width: 860px;
+}
+
+.kitchen-step {
+  margin-bottom: 36px;
+}
+
+.kitchen-step h2,
+.kitchen-shopping h2 {
+  font-size: 1.35rem;
+}
+
+.kitchen-start {
+  display: grid;
+  gap: 12px 32px;
+}
+
+.kitchen-start h2 {
+  margin: 0;
+}
+
+.kitchen-fridge svg {
+  display: block;
+  width: 130px;
+}
+
+@media (min-width: 720px) {
+  .kitchen-start {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .kitchen-fridge svg {
+    width: 100%;
+  }
+}
+
+/* The door opens towards the text in both directions. */
+[dir='rtl'] .kitchen-fridge svg {
+  transform: scaleX(-1);
+}
+
+.kitchen-line,
+.kitchen-thin {
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.kitchen-line:first-child {
+  fill: var(--w-surface);
+}
+
+.kitchen-thin {
+  stroke-width: 2;
+}
+
+.kitchen-a,
+.kitchen-b,
+.kitchen-c {
+  stroke: var(--w-ink);
+  stroke-width: 2;
+}
+
+.kitchen-a {
+  fill: var(--w-marker);
+}
+
+.kitchen-b {
+  fill: var(--w-accent);
+}
+
+.kitchen-c {
+  fill: var(--w-sunken);
+}
+
+.kitchen-photo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.kitchen-photo img {
+  width: 150px;
+  max-height: 190px;
+  border: 1px solid var(--w-line-strong);
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.kitchen-photo > div {
+  flex: 1 1 240px;
+}
+
+.kitchen-photo p,
+.kitchen-honest {
+  margin: 0;
+}
+
+.kitchen-busy {
+  min-height: 46px;
+  margin-top: 14px;
+}
+
+.kitchen-start .kitchen-busy {
+  margin-top: 0;
+}
+
+/* The list of food: labels like the ones on kitchen jars. */
+.kitchen-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.kitchen-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  max-width: 100%;
+  border: 2px solid var(--w-ink);
+  border-radius: 6px;
+  background: var(--w-surface);
+}
+
+.kitchen-unsure {
+  border-style: dashed;
+  border-color: var(--w-line-strong);
+}
+
+.kitchen-item button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--w-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.kitchen-name {
+  padding: 4px 14px;
+  font-weight: 600;
+  text-align: start;
+}
+
+.kitchen-name:hover {
+  text-decoration: underline;
+}
+
+.kitchen-item .kitchen-yes {
+  padding: 4px 12px;
+  border-inline-start: 1px solid var(--w-line);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+  font-size: 0.93rem;
+}
+
+.kitchen-item .kitchen-remove {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-inline-start: 1px solid var(--w-line);
+}
+
+.kitchen-remove:hover {
+  background: var(--w-sunken);
+}
+
+.kitchen-cross {
+  width: 14px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.kitchen-item .w-input {
+  width: 14em;
+  border: 0;
+}
+
+.kitchen-allergies {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+
+.kitchen-allergies legend {
+  padding: 0;
+}
+
+.kitchen-app .w-check input {
+  flex: none;
+}
+
+.kitchen-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  column-gap: 14px;
+  margin: 6px 0 12px;
+}
+
+.kitchen-warning {
+  max-width: 68ch;
+  margin: 14px 0 0;
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--w-marker);
+  font-size: 0.95rem;
+}
+
+.kitchen-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.kitchen-cook {
+  min-height: 54px;
+  padding-inline: 30px;
+  font-size: 1.1rem;
+}
+
+/* Order tickets on a rail. */
+.kitchen-tickets {
+  margin-bottom: 32px;
+  scroll-margin-top: 12px;
+}
+
+.kitchen-rail {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--w-ink);
+}
+
+.kitchen-rail + p {
+  margin-top: 18px;
+}
+
+.kitchen-ticket {
+  position: relative;
+  margin: 26px 0 20px;
+  padding: 26px 22px 22px;
+  border: 1px solid var(--w-line-strong);
+  border-top: 2px dashed var(--w-line-strong);
+  background: var(--w-surface);
+}
+
+.kitchen-clip {
+  position: absolute;
+  inset-block-start: -17px;
+  inset-inline-start: 24px;
+  width: 44px;
+}
+
+.kitchen-clip path {
+  fill: var(--w-accent);
+  stroke: var(--w-ink);
+  stroke-width: 2;
+}
+
+.kitchen-clip circle {
+  fill: var(--w-surface);
+  stroke: var(--w-ink);
+  stroke-width: 2;
+}
+
+.kitchen-ticket h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.kitchen-ticket h4 {
+  margin: 14px 0 4px;
+  font-size: 0.97rem;
+}
+
+.kitchen-ticket-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--w-ink);
+}
+
+.kitchen-time {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kitchen-ticket-head + .w-note,
+.kitchen-ticket-head + .w-error {
+  margin-top: 12px;
+}
+
+.kitchen-ticket .w-error ul {
+  margin: 4px 0 0;
+}
+
+.kitchen-body {
+  display: grid;
+  gap: 4px 32px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 720px) {
+  .kitchen-body {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.kitchen-ingredients {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kitchen-ingredients li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--w-line);
+}
+
+.kitchen-amount {
+  color: var(--w-ink-soft);
+  font-size: 0.93rem;
+}
+
+.kitchen-ingredients .kitchen-amount {
+  text-align: end;
+}
+
+.kitchen-from-buy li span:first-child {
+  padding-inline: 6px;
+  margin-inline-start: -6px;
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.kitchen-steps {
+  margin: 0 0 12px;
+}
+
+.kitchen-steps li {
+  margin-bottom: 8px;
+  padding-inline-start: 4px;
+}
+
+.kitchen-steps li::marker {
+  font-weight: 700;
+}
+
+.kitchen-ready {
+  margin: 0;
+  color: var(--w-good);
+  font-weight: 600;
+}
+
+.kitchen-hidden {
+  border: 2px dashed var(--w-bad);
+  background: var(--w-bg);
+}
+
+.kitchen-hidden h3 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.kitchen-shopping {
+  margin-bottom: 28px;
+  padding: 20px;
+  border: 2px solid var(--w-ink);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.kitchen-shopping:focus {
+  outline: none;
+}
+
+.kitchen-buy {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.kitchen-buy li {
+  border-bottom: 1px solid var(--w-line);
+}
+
+.kitchen-buy .w-check:has(:checked) {
+  color: var(--w-ink-soft);
+  text-decoration: line-through;
+}

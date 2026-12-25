@@ -1,0 +1,401 @@
+/* The studio. The preview, the download button and the help lists come from build.css. */
+
+.st-composer {
+  display: grid;
+  gap: 16px;
+}
+
+.st-composer p {
+  margin: 0;
+}
+
+.st-composer > .w-label {
+  margin-bottom: -8px;
+  font-size: 1.2rem;
+}
+
+.st-idea {
+  min-height: 132px;
+  border: 2px solid var(--w-ink);
+  font-size: 1.1rem;
+}
+
+/* ------------------------------------------------------------------- ideas */
+
+.st-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.st-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 1px solid var(--w-line-strong);
+  border-radius: 8px;
+  background: var(--w-surface);
+  color: var(--w-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+}
+
+.st-chips button:hover {
+  border-color: var(--w-ink);
+  background: var(--w-sunken);
+}
+
+.st-chips .st-more-ideas {
+  border-color: transparent;
+  background: none;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ styles */
+
+.st-styles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.st-style {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+
+.st-style input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A tiny page in the colours of the style. */
+.st-sample {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  width: 100%;
+  height: 72px;
+  padding: 10px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: 10px;
+  background: var(--st-bg);
+}
+
+.st-sample i {
+  height: 9px;
+  border-radius: min(var(--st-radius), 5px);
+  background: var(--st-ink);
+}
+
+.st-sample i:nth-child(1) {
+  width: 78%;
+}
+
+.st-sample i:nth-child(2) {
+  width: 55%;
+  background: var(--st-mark);
+}
+
+.st-sample i:nth-child(3) {
+  width: 44%;
+  height: 14px;
+  background: var(--st-accent);
+}
+
+.st-style :checked + .st-sample {
+  border-color: var(--w-ink);
+  box-shadow: 0 0 0 2px var(--w-ink);
+}
+
+.st-style :checked ~ span:last-child {
+  text-decoration: underline;
+  text-decoration-color: var(--w-marker);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.25em;
+}
+
+.st-style :focus-visible + .st-sample {
+  outline: 3px solid var(--w-marker);
+  outline-offset: 3px;
+}
+
+.st-write {
+  min-height: 56px;
+  font-size: 1.12rem;
+  --d-mark: var(--w-marker);
+}
+
+/* ---------------------------------------------------------------- progress */
+
+.st-busy {
+  margin-bottom: 28px;
+  padding: 20px;
+  border: 2px solid var(--w-ink);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.st-busy-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.st-busy h2 {
+  font-size: 1.25rem;
+}
+
+.st-time {
+  color: var(--w-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.st-steps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.st-tick {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: 6px;
+}
+
+.st-steps li[data-state='now'] {
+  font-weight: 700;
+}
+
+.st-steps li[data-state='now'] .st-tick {
+  border-color: var(--w-on-marker);
+  background: var(--w-marker);
+}
+
+.st-steps li[data-state='done'] .st-tick {
+  border-color: var(--w-ink);
+  background: var(--w-ink);
+  color: var(--w-bg);
+}
+
+.st-steps li[data-state='later'] {
+  color: var(--w-ink-soft);
+}
+
+.st-failure,
+.st-trouble {
+  margin-bottom: 28px;
+  padding: 16px 18px;
+  border: 2px solid var(--w-bad);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.st-failure blockquote {
+  margin: 0 0 1em;
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--w-line-strong);
+}
+
+.st-trouble h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-trouble summary {
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.st-trouble pre {
+  max-height: 180px;
+  white-space: pre-wrap;
+}
+
+/* ------------------------------------------------------------------ result */
+
+.st-about h2 {
+  margin-bottom: 0.2em;
+}
+
+.st-about h2:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.st-example {
+  padding: 10px 14px;
+  border-inline-start: 6px solid var(--w-marker);
+  background: var(--w-surface);
+}
+
+.st-results .b-suggest {
+  margin-bottom: 28px;
+}
+
+.st-results .b-suggest .w-btn {
+  background: var(--w-accent);
+}
+
+.st-restyle,
+.st-versions {
+  margin-bottom: 28px;
+}
+
+.st-versions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.st-versions-head h3 {
+  margin: 0;
+}
+
+.st-versions ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-versions li button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--w-line);
+  background: none;
+  color: var(--w-ink);
+  font: inherit;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+}
+
+.st-versions li button:hover {
+  background: var(--w-sunken);
+}
+
+.st-versions li button[aria-current] {
+  font-weight: 700;
+}
+
+.st-version-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border: 2px solid var(--w-line-strong);
+  border-radius: 6px;
+  line-height: 1;
+}
+
+.st-versions li button[aria-current] .st-version-number {
+  border-color: var(--w-on-marker);
+  background: var(--w-marker);
+  color: var(--w-on-marker);
+}
+
+.st-take {
+  margin-bottom: 0;
+}
+
+.st-code-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+
+.st-code-head .w-btn {
+  margin-inline-start: auto;
+}
+
+.st-code pre {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.st-new {
+  border-top: 0;
+}
+
+.st-new .st-composer {
+  padding-top: 8px;
+}
+
+/* ------------------------------------------------------- before the first app */
+
+.st-pane[data-empty='true'] .pv,
+.st-pane[data-empty='false'] .st-empty {
+  display: none;
+}
+
+.st-empty {
+  padding: 28px;
+  border: 2px dashed var(--w-line-strong);
+  border-radius: 14px;
+}
+
+.st-empty .s-preview {
+  max-width: 300px;
+  margin: 0 auto 22px;
+}
+
+.st-empty h2 {
+  font-size: 1.3rem;
+}
+
+.st-empty ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .st-styles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .st-empty {
+    padding: 20px;
+  }
+}
