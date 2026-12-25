@@ -80,7 +80,7 @@ test('--single writes one complete file and never replaces one', async () => {
   assert.equal(first.code, 0, first.err);
   const html = await read('solo.html');
   assert.match(html, /<title>مساعدي<\/title>/);
-  assert.ok(!/<script[^>]+src=|<link/.test(html), 'nothing is loaded from outside');
+  assert.ok(!/<script[^>]+src=|<link(?![^>]*href="data:)/.test(html), 'nothing is loaded from outside');
   await writeFile(join(work, 'solo.html'), 'mine');
   assert.equal((await run(['solo', '--single'])).code, 1);
   assert.equal(await read('solo.html'), 'mine');

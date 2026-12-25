@@ -62,6 +62,7 @@ export async function bundleApp({ core, js, css, config = {}, title = 'Warsha', 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${policy}">
 <title>${escapeHtml(title)}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314241f'/%3E%3Cpath d='M8 10h16v5H8zM8 18h10v5H8z' fill='%23ffcb2e'/%3E%3C/svg%3E">
 <style>
 ${style}
 </style>
